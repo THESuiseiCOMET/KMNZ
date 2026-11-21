@@ -4,7 +4,7 @@
 
 基于 React、TypeScript 和 Vite 构建，收录 KMNZ 成员资料、音乐作品及相关视频资源。
 
-**在线访问：** [KMNZ Official Fan Index](https://thesuiseicomet.github.io/KMNZ/)
+**在线访问：** (https://thesuiseicomet.github.io/KMNZ/)
 
 ---
 
