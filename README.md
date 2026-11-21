@@ -1,25 +1,45 @@
 # KMNZ
 
-KMNZ 资料与音乐索引网站，使用 React + TypeScript + Vite 构建当前站点。
+**KMNZ 资料与音乐索引网站**
 
-**网站：** https://thesuiseicomet.github.io/KMNZ/
+基于 React、TypeScript 和 Vite 构建，收录 KMNZ 成员资料、音乐作品及相关视频资源。
+
+**在线访问：** [KMNZ Official Fan Index](https://thesuiseicomet.github.io/KMNZ/)
+
+---
 
 ## 项目结构
 
-| 路径 | 用途 |
-| --- | --- |
-| [KMNZ2.0/](KMNZ2.0/) | **当前开发及 GitHub Pages 部署版本**：SHOWCASE、音乐目录、成员资料和播放器 |
-| [KMNZ1.0/](KMNZ1.0/) | 早期 HTML / CSS / JavaScript 网站的完整归档，不参与当前部署 |
-| [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) | 构建和发布 GitHub Pages |
-| [.github/workflows/discover-music.yml](.github/workflows/discover-music.yml) | 音乐候选发现与审核流程（手动触发） |
+```text
+KMNZ/
+├── KMNZ2.0/                 # 当前版本
+│   ├── src/                 # 网站源码
+│   ├── public/              # 静态资源
+│   ├── admin/               # 本地音乐管理工具
+│   └── README.md            # 版本说明与开发文档
+│
+├── KMNZ1.0/                 # 旧版网站归档
+│
+└── .github/
+    └── workflows/
+        ├── deploy-pages.yml # GitHub Pages 自动部署
+        └── discover-music.yml # 音乐候选发现
+```
 
-当前 GitHub Pages 使用 **GitHub Actions**：在 `KMNZ2.0/` 运行构建，设置 `VITE_BASE_PATH=/KMNZ/`，仅发布 `KMNZ2.0/dist/`。仓库根目录不再承担旧版静态页面的发布入口。
+### 版本说明
 
-旧版网站保存在 `KMNZ1.0/`，供查阅历史实现；旧的 `/KMNZ/about.html` 等 HTML 页面地址不属于当前 2.0 的路由。
+| 版本 | 说明 |
+|---|---|
+| **KMNZ 2.0** | 当前开发及正式部署版本 |
+| KMNZ 1.0 | 旧版 HTML / CSS / JavaScript 网站，仅作历史归档 |
 
-## 本地启动
+旧版不参与当前网站构建，根目录也不再承担静态页面发布任务。
 
-需要 Node.js 22（与部署工作流一致）：
+---
+
+## 本地运行
+
+**环境要求：** Node.js 22
 
 ```bash
 cd KMNZ2.0
@@ -27,17 +47,40 @@ npm ci
 npm run dev
 ```
 
-生产构建与预览：
+生产构建与本地预览：
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## 文档
+---
 
-- [KMNZ 2.0 说明与开发流程](KMNZ2.0/README.md)
-- [代码文件位置速查](KMNZ2.0/filemap.md)
-- [音乐发现与审核说明](KMNZ2.0/docs/music-discovery.md)
+## 部署
 
-音乐通过 YouTube、Spotify 官方嵌入及相关平台链接访问，本站的曲目数据用于资料索引，不托管音频文件。
+网站通过 **GitHub Actions + GitHub Pages** 自动部署。
+
+- 构建目录：`KMNZ2.0/`
+- 部署基础路径：`/KMNZ/`
+- 发布目录：`KMNZ2.0/dist/`
+- 部署工作流：`.github/workflows/deploy-pages.yml`
+
+仅发布 2.0 的生产构建产物。
+
+---
+
+## 开发文档
+
+| 文档 | 内容 |
+|---|---|
+| [KMNZ 2.0 README](KMNZ2.0/README.md) | 项目架构、功能及开发说明 |
+| [File Map](KMNZ2.0/filemap.md) | 源码文件位置速查 |
+| [Music Discovery](KMNZ2.0/docs/music-discovery.md) | 音乐发现与审核流程 |
+
+---
+
+## 内容说明
+
+本站提供 KMNZ 成员资料、音乐作品及相关视频的索引。
+
+音乐通过 YouTube、Spotify 等平台的官方嵌入或链接访问，不托管音频文件。
