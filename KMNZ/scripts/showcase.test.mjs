@@ -60,56 +60,74 @@ test('members deep link opens the showcase even in an entered session',()=>{
   assert.equal(rules.initialShowcasePhase('members',{getItem:()=> '1'}),'showcase')
 })
 
-test('phone visits bypass SHOWCASE and never schedule a spray transition',()=>{
-  for (const page of ['home','members','music','mv']) {
+test('phone visits open SHOWCASE with poster-only slide transition and disable spray',()=>{
+  for (const page of ['home','members']) {
     const h=harness({page,mobile:true})
     const initial=h.render()
-    assert.equal(initial.enabled,false)
-    assert.equal(initial.phase,'console')
-    assert.equal(initial.blocked,false)
-    initial.show();initial.enter()
+    assert.equal(initial.enabled,true)
+    assert.equal(initial.sprayEnabled,false)
+    assert.equal(initial.phase,'showcase')
+    assert.equal(initial.blocked,true)
+    initial.enter()
+    const entering=h.render()
+    assert.equal(entering.phase,'entering')
+    assert.equal(h.timers.size,1)
+    assert.equal([...h.timers.values()][0].ms,rules.showcasePosterExitDuration)
+    h.expire()
     assert.equal(h.render().phase,'console')
     assert.equal(h.doc.documentElement.style.overflow,'clip')
-    assert.equal(h.stored(),null)
-    assert.equal(h.timers.size,0)
     h.unmount();assert.equal(h.mobileListeners.size,0)
   }
 })
 
-test('the phone logo can open SHOWCASE on demand and ENTER returns without spray',()=>{
+test('the phone logo can open SHOWCASE on demand and ENTER returns with poster-only slide',()=>{
   const h=harness({page:'music',mobile:true})
+  h.back.focus({preventScroll:true})
   h.render().showOnDemand()
   let view=h.render()
-  assert.equal(view.enabled,false)
-  assert.equal(view.phase,'showcase')
+  assert.equal(view.enabled,true)
+  assert.equal(view.sprayEnabled,false)
+  assert.equal(view.phase,'returning')
   assert.equal(view.blocked,true)
+  assert.equal([...h.timers.values()][0].ms,rules.showcasePosterExitDuration)
+  h.expire()
+  view=h.render()
+  assert.equal(view.phase,'showcase')
   assert.equal(h.doc.activeElement,h.enter)
   view.enter()
+  view=h.render()
+  assert.equal(view.phase,'entering')
+  assert.equal([...h.timers.values()][0].ms,rules.showcasePosterExitDuration)
+  h.expire()
   view=h.render()
   assert.equal(view.phase,'console')
   assert.equal(view.blocked,false)
   assert.equal(h.doc.activeElement,h.back)
-  assert.equal(h.timers.size,0)
   h.unmount()
 })
 
-test('resizing to a phone cancels an active transition and resizing back keeps the console open',()=>{
+test('resizing to a phone disables spray without dismissing SHOWCASE',()=>{
   const h=harness()
-  h.render().enter()
-  h.render()
-  assert.equal(h.timers.size,1)
+  let view=h.render()
+  assert.equal(view.sprayEnabled,true)
+  assert.equal(view.phase,'showcase')
   h.resizePhone(true)
-  const phone=h.render()
-  assert.equal(phone.enabled,false)
-  assert.equal(phone.phase,'console')
-  assert.equal(h.timers.size,0)
-  assert.equal(h.doc.documentElement.style.overflow,'clip')
+  view=h.render()
+  assert.equal(view.enabled,true)
+  assert.equal(view.sprayEnabled,false)
+  assert.equal(view.phase,'showcase')
+  view.enter()
+  view=h.render()
+  assert.equal(view.phase,'entering')
+  assert.equal([...h.timers.values()][0].ms,rules.showcasePosterExitDuration)
+  h.expire()
+  assert.equal(h.render().phase,'console')
   h.resizePhone(false)
   const desktop=h.render()
-  assert.equal(desktop.enabled,true)
-  assert.equal(desktop.phase,'console')
+  assert.equal(desktop.sprayEnabled,true)
   desktop.show()
   assert.equal(h.render().phase,'returning')
+  assert.equal([...h.timers.values()][0].ms,rules.showcaseDuration)
   h.unmount()
 })
 
@@ -138,6 +156,7 @@ test('manual return preserves original page and restores originating keyboard fo
 test('missing session storage never blocks ENTER and refresh skips only after an actual ENTER',()=>{
   const h=harness({unavailable:true});let v=h.render();v.enter();h.render();h.expire();assert.equal(h.render().phase,'console');h.unmount()
   const session=harness();session.render().enter();assert.equal(harness({saved:session.stored()}).render().phase,'console');session.unmount()
+  const reopened=harness({page:'music',saved:'1'});reopened.render().show();assert.equal(reopened.stored(),'0');assert.equal(harness({page:'music',saved:reopened.stored()}).render().phase,'showcase');reopened.unmount()
 })
 test('reduced motion uses short fade and changing preference completes a running transition',()=>{
   const h=harness({reduced:true});h.render().enter();h.render();assert.equal([...h.timers.values()][0].ms,180);h.unmount();assert.equal(h.timers.size,0)
@@ -160,6 +179,7 @@ async function loadShowcase() {
     react: require('react'),
     'react/jsx-runtime': require('react/jsx-runtime'),
     '../lib/showcase': rules,
+    '../lib/showcaseImages': { preloadShowcaseGalleries() {} },
     '../data/showcaseMemberArt': artModule.exports,
     './ShowcaseMusic': stub,
     './ShowcaseComicsReader': stub,
@@ -175,6 +195,8 @@ test('showcase DOM uses supplied art, interactive stickers and an independent co
   assert.equal(render('console'), '')
   const html = render('showcase')
   assert.match(html,/LITALIZ.jpg/);assert.match(html,/kmnz2.avif/);assert.match(html,/KMNZLOGOW.webp/)
+  assert.match(html,/srcSet="[^\"]*LITALIZ-1600\.avif 1600w, [^\"]*LITALIZ-2400\.avif 2400w, [^\"]*LITALIZ\.jpg 2795w"/i)
+  assert.match(html,/srcSet="[^\"]*new-era-1600\.avif 1600w, [^\"]*new-era-2400\.avif 2400w, [^\"]*kmnz2\.avif 3500w"/i)
   assert.match(html,/type="button"/);assert.doesNotMatch(html,/<iframe|<audio|<video|MEMBERS/)
   const classicStickers = html.match(/class="showcase-classic-stickers"[^>]*>(.*?)<\/div>/)?.[1]
   const newStickers = html.match(/class="showcase-stickers"[^>]*>(.*?)<\/div>/)?.[1]
@@ -202,9 +224,9 @@ test('comic reader places the six chapter headings before their numbered origina
   new Function('require','module','exports',compile(chalkSource,true))(require,chalk,chalk.exports)
   const module={exports:{}}
   new Function('require','module','exports',compile(await readFile(url,'utf8'),true))(
-    name=>name==='../data/showcaseComics'?comics:name==='./NavChalkRing'?chalk.exports:require(name),module,module.exports)
+    name=>name==='../data/showcaseComics'?comics:name==='./NavChalkRing'?chalk.exports:name.endsWith('.svg')?{__esModule:true,default:name}:require(name),module,module.exports)
   const html=renderToStaticMarkup(createElement(module.exports.default,{active:true,comicId:'our-days',onSelect(){},onBack(){}}))
-  assert.match(html,/<section[^>]*class="showcase-comics-page"[^>]*aria-label="KMNZ 漫画"/);assert.doesNotMatch(html,/<dialog/);assert.match(html,/aria-label="返回 SHOWCASE"/)
+  assert.match(html,/<section[^>]*class="showcase-comics-page"[^>]*aria-label="KMNZ 漫画"/);assert.doesNotMatch(html,/<dialog/);assert.match(html,/aria-label="MAINPAGE，返回 SHOWCASE"/)
   const tabs=[...html.matchAll(/role="tab"[^>]*aria-selected="(true|false)"[^>]*>[\s\S]*?(「[^」]+」)<\/span><\/button>/g)]
   assert.equal((html.match(/class="nav-chalk-ring"/g) ?? []).length,1)
   assert.match(html,/aria-selected="true"[^>]*><span class="showcase-comics-tab-label"><span class="nav-chalk-ring"/)
@@ -213,7 +235,7 @@ test('comic reader places the six chapter headings before their numbered origina
   assert.deepEqual(tabs.map(tab=>[tab[1],tab[2]]),[
     ['true','「OUR DAYS ON THE KMNSTREET」'],['false','「KMNZREBIRTHDAY」'],['false','「The story to AREA111」'],
   ])
-  assert.match(html, /class="showcase-comics-arrow"[^>]*><polyline points="4,5 18,13 32,5"/)
+  assert.match(html, /class="showcase-comics-back"[^>]*><span class="showcase-comics-label">MAINPAGE<img[^>]*arrow-up-right\.svg/)
   assert.doesNotMatch(html, /class="showcase-comics-chapter"|上一话|下一话/)
   const names = Array.from({ length: 63 }, (_, index) => (index + 1) + (index < 42 ? '.png' : '.jpg'))
   const images = [...html.matchAll(/<img[^>]*src="\.\/comics\/our-days\/([^"]+)"[^>]*loading="(eager|lazy)" decoding="async"/g)]
@@ -259,10 +281,44 @@ test('comic links explicitly open SHOWCASE on phones that skip the intro', () =>
     assert.equal(h.render('music',true).phase,'showcase')
     const view=h.render('music',false)
     view.enter()
+    assert.equal(h.render('music',false).phase,'entering')
+    h.expire()
     assert.equal(h.render('music',false).phase,'console')
     h.render('music',true)
     assert.equal(h.render('music',true).phase,'showcase')
   } finally { h.unmount() }
+})
+
+test('gallery preloads wait for both posters, prioritize one card per sticker, and stop scheduling on exit', async () => {
+  const {preloadShowcaseGalleries}=await loadTypeScript(new URL('../src/lib/showcaseImages.ts',import.meta.url))
+  const originalImage=globalThis.Image
+  const requests=[]
+  const flush=()=>new Promise(resolve=>setImmediate(resolve))
+  globalThis.Image=class {
+    set src(src) { requests.push({src, priority:this.fetchPriority, finish:()=>this.onload()}) }
+  }
+  try {
+    const classic=Promise.withResolvers(), modern=Promise.withResolvers()
+    const posters=[{decode:()=>classic.promise},{decode:()=>modern.promise}]
+    const galleries=['lita','liz','lita-new','nero','tina'].map(name=>({name,images:[
+      {kind:'portrait',src:name+'-portrait'}, {kind:'design',src:name+'-design'},
+    ]}))
+    const stop=preloadShowcaseGalleries(posters,galleries)
+    classic.resolve();await flush()
+    assert.equal(requests.length,0)
+    modern.resolve();await flush()
+    assert.deepEqual(requests.map(({src,priority})=>[src,priority]),[['lita-portrait','low'],['liz-portrait','low']])
+    requests[0].finish();requests[1].finish();await flush()
+    assert.deepEqual(requests.slice(2).map(({src})=>src),['lita-new-portrait','nero-portrait'])
+    stop()
+    requests[2].finish();requests[3].finish();await flush()
+    assert.equal(requests.length,4)
+    const stopReturn=preloadShowcaseGalleries(posters,galleries)
+    await flush()
+    assert.deepEqual(requests.slice(4).map(({src})=>src),['tina-portrait','lita-design'])
+    stopReturn()
+    requests[4].finish();requests[5].finish();await flush()
+  } finally { globalThis.Image=originalImage }
 })
 
 test('sticker gallery shows the member tag and deals four images without category controls', async () => {
@@ -285,7 +341,7 @@ test('sticker gallery shows the member tag and deals four images without categor
     ['portrait', '0'], ['design', '145'], ['detail', '290'], ['illustration', '435'],
   ])
   assert.doesNotMatch(html, /<button\b/)
-  assert(html.includes('class="showcase-person-tag">LIZ</span>'))
+  assert(html.includes('class="showcase-person-tag" data-member="LIZ">LIZ</span>'))
   assert.doesNotMatch(html, /NEW ERA|aria-pressed=/)
 })
 
@@ -307,7 +363,7 @@ test('App keeps the console and current player in the same reconciliation positi
   const entry={id:'yt-existing',platform:'youtube'},queue={requestId:27,mode:'off'},route={page:'music',music:{}}
   const react={useMemo:fn=>fn(),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}],useRef:value=>({current:value}),useCallback:fn=>fn,useReducer:()=>[queue,()=>{}],useEffect(){}}
   const deps={react,'./lib/siteRoute':siteRules,'./lib/musicLocation':locationRules,
-    './hooks/useShowcase':{useShowcase:()=>({enabled:showcaseEnabled,phase,blocked:phase!=='console',enter(){},show(){},showOnDemand(){},enterButton:{current:null},returnButton:{current:null}})},
+    './hooks/useShowcase':{useShowcase:()=>({enabled:showcaseEnabled,sprayEnabled:showcaseEnabled,phase,blocked:phase!=='console',enter(){},show(){},showOnDemand(){},enterButton:{current:null},returnButton:{current:null}})},
     './hooks/usePageTransition':{usePageTransition:()=>()=>{}},'./hooks/useSiteRoute':{useSiteRoute:()=>({route,navigate(page){events.push(['navigate',page])}})},
     './hooks/useAudioVisualizer':{useAudioVisualizer:()=>({session:visualization,pending,start(){events.push(['start']);return new Promise(()=>{})},stop(){events.push(['stop'])}})},'./hooks/useNavigationControl':{useNavigationControl:()=>({})},'./hooks/useNavigationMotion':{useNavigationMotion(){}},'./hooks/useGrooveStandby':{useGrooveStandby:()=>false},
     './hooks/usePlaybackPersistence':{usePlaybackPersistence:()=>()=>{}},'./lib/playbackSession':{readPlaybackSession:()=>null},
@@ -364,7 +420,7 @@ test('App keeps the console and current player in the same reconciliation positi
   controls().onStopVisualization();assert.deepEqual(events.splice(0),[['stop']])
 })
 
-test('reference texture is clipped to paper and ink footer; portraits and navigation logo remain original assets',async()=>{
+test('reference texture is clipped to paper and ink footer; full-size posters and navigation logo retain their source assets',async()=>{
   const { default: Showcase, showcaseArtwork } = await loadShowcase()
   const header=await readFile(new URL('../src/components/Header.tsx',import.meta.url),'utf8')
   const logoPath=header.match(/import logoWhite from '([^']+)'/)[1]
@@ -374,7 +430,10 @@ test('reference texture is clipped to paper and ink footer; portraits and naviga
   const html = renderToStaticMarkup(createElement(Showcase, { phase: 'showcase', onEnter() {}, enterRef: { current: null } }))
   const textures=html.match(/<image[^>]+>/g)
   assert.equal(textures.length,2)
-  for(const image of textures)assert.match(image,/clip-path="url\(#showcase-(paper|bottom)-cut\)"/)
+  for(const image of textures) {
+    assert.match(image,/paper-texture\.webp/)
+    assert.match(image,/clip-path="url\(#showcase-(paper|bottom)-cut\)"/)
+  }
   assert.equal((html.match(/<figure/g)||[]).length,2)
   assert.match(html,/showcase-logo-sticker/);assert.match(html,/logo-sticker\.svg/);assert.doesNotMatch(html,/ink-sticker\.svg/)
   assert.doesNotMatch(html,/assets\/showcase\/KMNZ-logo.svg/)

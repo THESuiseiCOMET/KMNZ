@@ -8,11 +8,16 @@ import { showcaseMemberArt } from '../data/showcaseMemberArt'
 import type { ShowcaseSticker } from '../data/showcaseMemberArt'
 import { showcaseDuration, showcasePosterExitDuration, showcaseStickerMotionEnabled } from '../lib/showcase'
 import type { ShowcasePhase } from '../lib/showcase'
+import { preloadShowcaseGalleries } from '../lib/showcaseImages'
 import classic from '../assets/showcase/LITALIZ.jpg'
+import classic1600 from '../assets/showcase/LITALIZ-1600.avif'
+import classic2400 from '../assets/showcase/LITALIZ-2400.avif'
 import modern from '../assets/images/kmnz2.avif'
+import modern1600 from '../assets/showcase/new-era-1600.avif'
+import modern2400 from '../assets/showcase/new-era-2400.avif'
 import logo from '../assets/images/KMNZLOGOW.webp'
 import stickerPlate from '../assets/showcase/logo-sticker.svg'
-import paperTexture from '../assets/showcase/paper-texture.png'
+import paperTexture from '../assets/showcase/paper-texture.webp'
 import liz from '../assets/showcase/LIZ-stick.png'
 import lita from '../assets/showcase/LITA-stick.png'
 import nero from '../assets/showcase/NERO-stick.png'
@@ -21,6 +26,10 @@ import arrow from '../assets/icons/arrow-up-right.svg'
 import '../showcase.css'
 
 export const showcaseArtwork = { classic, modern, logo, stickerPlate, paperTexture, stickers: { liz, lita, 'lita-new': lita, nero, tina } }
+
+// Match the rendered width of object-fit: cover, including the horizontally cropped portion.
+const stackedPosterSizes = '(max-width: 760px) max(100vw, 82vh), (max-aspect-ratio: 1/1) max(100vw, 82vh), '
+const memberGalleries = Object.values(showcaseMemberArt)
 
 const stickerGroove = { liz: 'black', lita: 'yellow', 'lita-new': 'yellow', nero: 'black', tina: 'white' } as const
 const classicEraStickers = ['lita', 'liz'] as const
@@ -56,11 +65,13 @@ const rightTear = 'M953 -8 C965 22 962 43 954 65 L957 79 949 91 952 103 C944 133
 const seamShape = leftTear + ' L1010 951 C985 916 969 881 952 846 L948 826 936 805 935 786 929 766 930 749 C910 703 898 662 889 615 L884 586 886 564 882 538 886 526 C881 500 897 460 898 420 L907 386 915 340 912 326 916 300 C919 255 928 216 934 183 L940 143 952 103 949 91 954 65 C964 31 962 11 953 -8 Z'
 const bottomTear = 'M-8 800 L31 807 61 804 91 811 126 808 159 813 194 811 231 817 266 813 302 817 338 812 375 817 414 815 451 820 488 816 527 823 565 821 604 828 641 826 677 833 715 829 752 835 789 833 827 839 865 836 904 842 944 840 981 848 1017 852 1054 866 1088 871 1120 886 1158 876 1194 880 1230 866 1266 866 1302 857 1338 861 1376 853 1413 857 1453 850 1491 846 1526 838 1564 836 1604 823 1640 820 1680 810 V951 H-8 Z'
 
-export default function Showcase({ phase, onEnter, enterRef, mediaActive = false, comicId, onComicSelect, onComicsClose }: {
+export default function Showcase({ phase, onEnter, enterRef, mediaActive = false, sprayEnabled = true, comicId, onComicSelect, onComicsClose }: {
   comicId?: string; onComicSelect: (id: string) => void; onComicsClose: () => void
-  mediaActive?: boolean; phase: ShowcasePhase; onEnter: () => void; enterRef: RefObject<HTMLButtonElement | null>
+  mediaActive?: boolean; sprayEnabled?: boolean; phase: ShowcasePhase; onEnter: () => void; enterRef: RefObject<HTMLButtonElement | null>
 }) {
   const stage = useRef<HTMLElement>(null)
+  const classicPoster = useRef<HTMLImageElement>(null)
+  const modernPoster = useRef<HTMLImageElement>(null)
   const galleryTrigger = useRef<HTMLButtonElement>(null)
   const comicsTrigger = useRef<HTMLButtonElement>(null)
 
@@ -84,6 +95,11 @@ export default function Showcase({ phase, onEnter, enterRef, mediaActive = false
     }
   }, [busy, comicsOpen])
 
+  useEffect(() => {
+    if (busy || comicsOpen || !classicPoster.current || !modernPoster.current) return
+    return preloadShowcaseGalleries([classicPoster.current, modernPoster.current], memberGalleries)
+  }, [busy, comicsOpen])
+
   function peelSticker(name: ShowcaseSticker, button: HTMLButtonElement) {
     if (busy || artworkBlocked) return
     galleryTrigger.current = button
@@ -104,22 +120,24 @@ export default function Showcase({ phase, onEnter, enterRef, mediaActive = false
   const gallery = activeMember ? showcaseMemberArt[activeMember] : undefined
   return <section ref={stage} className="showcase" data-phase={phase} data-comics-open={comicsOpen || undefined}
     aria-label="KMNZ SHOWCASE" aria-busy={busy} inert={busy}
-    style={{'--sticker-peel-duration':stickerPeelDuration+'ms','--showcase-time':showcaseDuration+'ms','--showcase-exit-time':showcasePosterExitDuration+'ms','--showcase-return-delay':(showcaseDuration-showcasePosterExitDuration)+'ms'} as React.CSSProperties}>
+    style={{'--sticker-peel-duration':stickerPeelDuration+'ms','--showcase-time':showcaseDuration+'ms','--showcase-exit-time':showcasePosterExitDuration+'ms','--showcase-return-delay':(sprayEnabled ? showcaseDuration-showcasePosterExitDuration : 0)+'ms'} as React.CSSProperties}>
     <ShowcaseMusic phase={phase} mediaActive={mediaActive} rootRef={stage} />
     <div className="showcase-track">
       <div className="showcase-artwork" inert={comicsOpen} aria-hidden={comicsOpen || undefined}>
         <svg className="showcase-masks" width="0" height="0" aria-hidden="true" focusable="false"><defs>
           <clipPath id="showcase-classic-cut" clipPathUnits="objectBoundingBox"><path transform="scale(.0005980861 .0010626993)" d={'M-8 -8 H777 ' + leftTear.slice(leftTear.indexOf('C')) + ' H-8 Z'} /></clipPath>
           <clipPath id="showcase-new-cut" clipPathUnits="objectBoundingBox"><path transform="scale(.0005980861 .0010626993)" d={rightTear + ' H1680 V-8 Z'} /></clipPath>
-          <clipPath id="showcase-classic-mobile-cut" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.446C.88 .438 .82 .451 .74 .442L.71 .447 .69 .442C.58 .451 .51 .44 .43 .448L.4 .443 .37 .448C.25 .439 .15 .451 0 .444Z" /></clipPath>
-          <clipPath id="showcase-new-mobile-cut" clipPathUnits="objectBoundingBox"><path d="M0 .557C.13 .564 .19 .551 .29 .559L.32 .554 .35 .56C.46 .552 .55 .566 .64 .557L.68 .562 .71 .556C.81 .563 .89 .552 1 .559V1H0Z" /></clipPath>
         </defs></svg>
         <div className="showcase-paper" aria-hidden="true" />
         <figure className="showcase-poster showcase-classic" style={{ clipPath: 'var(--showcase-classic-clip)' }}>
-          <img src={classic} alt="LITA 与 LIZ，经典时期主视觉" fetchPriority="high" decoding="async" draggable={false} />
+          <img ref={classicPoster} src={classic} srcSet={classic1600 + ' 1600w, ' + classic2400 + ' 2400w, ' + classic + ' 2795w'}
+            sizes={stackedPosterSizes + 'max(51vw, 131vh)'} alt="LITA 与 LIZ，经典时期主视觉"
+            fetchPriority="high" decoding="async" draggable={false} />
         </figure>
         <figure className="showcase-poster showcase-new" style={{ clipPath: 'var(--showcase-new-clip)' }}>
-          <img src={modern} alt="LITA、NERO 与 TINA，新时期主视觉" fetchPriority="high" decoding="async" draggable={false} />
+          <img ref={modernPoster} src={modern} srcSet={modern1600 + ' 1600w, ' + modern2400 + ' 2400w, ' + modern + ' 3500w'}
+            sizes={stackedPosterSizes + 'max(54vw, 135vh)'} alt="LITA、NERO 与 TINA，新时期主视觉"
+            fetchPriority="high" decoding="async" draggable={false} />
         </figure>
         <svg className="showcase-seam" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <defs>
@@ -153,6 +171,13 @@ export default function Showcase({ phase, onEnter, enterRef, mediaActive = false
           }}>
           <span className="showcase-comics-label">COMICS<img src={arrow} alt="" aria-hidden="true" /></span>
         </button>
+        <div className="showcase-mobile-marquee" aria-hidden="true">
+          <div className="showcase-mobile-marquee-track">
+            {[0, 1].map(group => <div className="showcase-mobile-marquee-group" key={group}>
+              {Array.from({ length: 6 }, (_, index) => <img key={index} src={logo} alt="" draggable={false} />)}
+            </div>)}
+          </div>
+        </div>
         <div className="showcase-center">
           <div className="showcase-logo-sticker"><div className="showcase-logo-groove" data-groove={showcaseStickerMotionEnabled ? 'logo' : undefined}>
             <img className="showcase-sticker-plate" src={stickerPlate} alt="" draggable={false} />

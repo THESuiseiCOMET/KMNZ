@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { initialShowcasePhase, showcaseDuration, showcaseReducedDuration, showcaseSessionKey, showcaseStep } from '../lib/showcase'
+import { initialShowcasePhase, showcaseDuration, showcasePosterExitDuration, showcaseReducedDuration, showcaseSessionKey, showcaseStep } from '../lib/showcase'
 import type { ShowcasePhase } from '../lib/showcase'
 
 // Also skip the intro on touch phones held in landscape.
 const mobileShowcaseQuery = '(max-width: 699px), (max-height: 500px) and (hover: none) and (pointer: coarse)'
 
 export function useShowcase(initialPage: string, readingComic = false) {
-  const [enabled, setEnabled] = useState(() => !window.matchMedia(mobileShowcaseQuery).matches)
+  const [sprayEnabled, setSprayEnabled] = useState(() => !window.matchMedia(mobileShowcaseQuery).matches)
+  const enabled = true
   const [phase, setPhase] = useState<ShowcasePhase>(() => {
     if (readingComic) return 'showcase'
-    if (!enabled) return 'console'
     let storage: Storage | undefined
     try { storage = window.sessionStorage } catch { /* unavailable */ }
     return initialShowcasePhase(initialPage, storage)
@@ -26,11 +26,7 @@ export function useShowcase(initialPage: string, readingComic = false) {
   useEffect(() => {
     const media = window.matchMedia(mobileShowcaseQuery)
     function update() {
-      setEnabled(!media.matches)
-      if (media.matches && !comicsActive.current && latest.current !== 'console') {
-        latest.current = 'console'
-        setPhase('console')
-      }
+      setSprayEnabled(!media.matches)
     }
     update()
     media.addEventListener('change', update)
@@ -44,26 +40,29 @@ export function useShowcase(initialPage: string, readingComic = false) {
   }, [readingComic])
 
   const change = useCallback((action: 'enter' | 'return' | 'finish') => {
-    if (!enabled && action !== 'enter') return
-    const next = !enabled && latest.current === 'showcase' ? 'console' : showcaseStep(latest.current, action)
+    const next = showcaseStep(latest.current, action)
     if (next === latest.current) return
-    if (action === 'return') consoleFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (action === 'return') {
+      consoleFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      try { window.sessionStorage.setItem(showcaseSessionKey, '0') } catch { /* unavailable */ }
+    }
     if (action === 'enter') {
       entered.current = true
       try { window.sessionStorage.setItem(showcaseSessionKey, '1') } catch { /* unavailable */ }
     }
     latest.current = next
     setPhase(next)
-  }, [enabled])
+  }, [])
 
   useEffect(() => {
     if (phase !== 'entering' && phase !== 'returning') return
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const timer = window.setTimeout(() => change('finish'), media.matches ? showcaseReducedDuration : showcaseDuration)
+    const duration = media.matches ? showcaseReducedDuration : (sprayEnabled ? showcaseDuration : showcasePosterExitDuration)
+    const timer = window.setTimeout(() => change('finish'), duration)
     const reduce = () => { if (media.matches) change('finish') }
     media.addEventListener('change', reduce)
     return () => { window.clearTimeout(timer); media.removeEventListener('change', reduce) }
-  }, [phase, change])
+  }, [phase, sprayEnabled, change])
 
   useEffect(() => {
     if (!blocked) return
@@ -90,12 +89,8 @@ export function useShowcase(initialPage: string, readingComic = false) {
   const enter = useCallback(() => change('enter'), [change])
   const show = useCallback(() => change('return'), [change])
   const showOnDemand = useCallback(() => {
-    if (enabled) { show(); return }
-    if (latest.current !== 'console') return
-    consoleFocus.current = returnButton.current
-    latest.current = 'showcase'
-    setPhase('showcase')
-  }, [enabled, show])
+    show()
+  }, [show])
   const finish = useCallback(() => change('finish'), [change])
-  return { enabled, phase, blocked, enterButton, returnButton, enter, show, showOnDemand, finish }
+  return { enabled, sprayEnabled, phase, blocked, enterButton, returnButton, enter, show, showOnDemand, finish }
 }

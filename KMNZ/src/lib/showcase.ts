@@ -7,9 +7,12 @@ export const showcaseStickerMotionEnabled = false
 export const showcaseMusicEnabled = false
 
 export function initialShowcasePhase(page: string, storage?: Pick<Storage, 'getItem'>): ShowcasePhase {
+  let saved: string | null = null
+  try { saved = storage?.getItem(showcaseSessionKey) ?? null } catch { /* unavailable */ }
+  if (saved === '0') return 'showcase'
   if (page === 'members') return 'showcase'
   if (page !== 'home') return 'console'
-  try { if (storage?.getItem(showcaseSessionKey) === '1') return 'console' } catch { /* unavailable */ }
+  if (saved === '1') return 'console'
   return 'showcase'
 }
 

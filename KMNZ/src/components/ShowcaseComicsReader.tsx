@@ -2,6 +2,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'r
 import { showcaseComics } from '../data/showcaseComics'
 import type { ShowcaseComic } from '../data/showcaseComics'
 import NavChalkRing from './NavChalkRing'
+import arrow from '../assets/icons/arrow-up-right.svg'
 
 const zoomQuery = '(hover: hover) and (pointer: fine) and (min-width: 761px)'
 
@@ -36,7 +37,7 @@ export default function ShowcaseComicsReader({ active, comicId, onSelect, onBack
     const button = returnButton.current
     if (!button) return
     const bounds = button.getBoundingClientRect()
-    const near = Math.abs(x - (bounds.left + bounds.width / 2)) <= 92
+    const near = x >= bounds.left - 18 && x <= bounds.right + 18
       && y >= bounds.top - 16 && y <= bounds.bottom + 18
     const revealed = near && !button.hasAttribute('data-near') && !button.matches(':focus-visible')
     button.toggleAttribute('data-near', near)
@@ -66,13 +67,11 @@ export default function ShowcaseComicsReader({ active, comicId, onSelect, onBack
   >
     <div className="showcase-comics-shell">
       <div className="showcase-comics-header">
-        <button ref={returnButton} className="showcase-comics-back" type="button" aria-label="返回 SHOWCASE" onClick={event => {
+        <button ref={returnButton} className="showcase-comics-back" type="button" aria-label="MAINPAGE，返回 SHOWCASE" onClick={event => {
           if (event.detail !== 0 && revealedFromTouch.current) return
           onBack()
         }}>
-          <svg className="showcase-comics-arrow" viewBox="0 0 36 18" width="36" height="18" aria-hidden="true" focusable="false">
-            <polyline points="4,5 18,13 32,5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <span className="showcase-comics-label">MAINPAGE<img src={arrow} alt="" aria-hidden="true" /></span>
         </button>
         <div className="showcase-comics-tabs" role="tablist" aria-label="选择漫画">
           {showcaseComics.map((item, index) => <button

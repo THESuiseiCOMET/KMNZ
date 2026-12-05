@@ -16,10 +16,15 @@ export default function ShowcaseMemberGallery({ gallery, onClose }: {
     const element = dialog.current
     if (!element) return
     const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : stickerPeelDuration
-    const timer = window.setTimeout(() => {
-      element.showModal()
-    }, delay)
+    let cancelled = false
+    for (const image of element.querySelectorAll('img')) {
+      void image.decode().then(() => {
+        if (!cancelled && !collection.current) image.parentElement?.setAttribute('data-ready', '')
+      }, () => {})
+    }
+    const timer = window.setTimeout(() => element.showModal(), delay)
     return () => {
+      cancelled = true
       window.clearTimeout(timer)
       collection.current?.forEach(animation => animation.cancel())
       collection.current = null
@@ -36,7 +41,7 @@ export default function ShowcaseMemberGallery({ gallery, onClose }: {
     }
 
     // Sample the current poses so closing halfway through the deal does not jump.
-    const cards = [...element.querySelectorAll<HTMLElement>('.showcase-gallery-card')].reverse()
+    const cards = [...element.querySelectorAll<HTMLElement>('.showcase-gallery-card[data-ready]')].reverse()
     const visibleCards = cards.map(card => ({ card, style: getComputedStyle(card) }))
       .filter(({ style }) => Number(style.opacity) > 0)
     const animations = visibleCards.map(({ card, style }, index) => card.animate([
@@ -60,7 +65,9 @@ export default function ShowcaseMemberGallery({ gallery, onClose }: {
     }}
   >
     <div className="showcase-gallery-deck">
-      <div className="showcase-gallery-heading" aria-hidden="true"><span className="showcase-person-tag">{name}</span></div>
+      <div className="showcase-gallery-heading" aria-hidden="true">
+        <span className="showcase-person-tag" data-member={name}>{name}</span>
+      </div>
       <div className="showcase-gallery-hand" data-card-count={images.length}>
         {images.map(({ kind, src }, index) => <figure
           key={src}
@@ -68,7 +75,7 @@ export default function ShowcaseMemberGallery({ gallery, onClose }: {
           data-art={kind}
           style={{ animationDelay: index * 145 + 'ms' }}
         >
-          <img src={src} alt={name + ' ' + showcaseArtLabels[kind]} draggable={false} />
+          <img src={src} alt={name + ' ' + showcaseArtLabels[kind]} fetchPriority="high" decoding="async" draggable={false} />
         </figure>)}
       </div>
     </div>

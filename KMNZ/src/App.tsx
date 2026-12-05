@@ -103,10 +103,10 @@ export default function App() {
   }, [navigationHidden])
 
   useEffect(() => {
-    if (!route.comicId && (route.page === 'home' || (!historyPageEnabled && route.page === 'history') || (!showcase.enabled && route.page === 'members'))) {
+    if (!route.comicId && ((route.page === 'home' && !showcase.blocked) || (!historyPageEnabled && route.page === 'history') || (!showcase.enabled && route.page === 'members'))) {
       changeMusic(route.music, true)
     }
-  }, [route.page, route.music, route.comicId, showcase.enabled, changeMusic])
+  }, [route.page, route.music, route.comicId, showcase.blocked, showcase.enabled, changeMusic])
 
   useEffect(() => { if (route.page !== 'music') setLocateRequest(null) }, [route.page])
   const changePlaylistRoute = useCallback((next: MusicRoute, replace = false) => {
@@ -146,7 +146,7 @@ export default function App() {
 
   return (
     <>
-    {showcase.blocked && <Showcase phase={showcase.phase} onEnter={showcase.enter} enterRef={showcase.enterButton} mediaActive={Boolean(currentMusic)}
+    {showcase.blocked && <Showcase phase={showcase.phase} onEnter={showcase.enter} enterRef={showcase.enterButton} mediaActive={Boolean(currentMusic)} sprayEnabled={showcase.sprayEnabled}
       comicId={route.comicId} onComicSelect={openComic} onComicsClose={closeComics} />}
     <div className={'app has-player-controls' + (currentMusic ? ' with-music-player' : '') + (currentMusic ? ' has-playback-backdrop' : '') + (cinemaActive ? ' is-cinema-session' : '') + (navigationHidden ? ' is-navigation-hidden' : '') + (page === 'mv' ? ' is-mv-view' : '')} data-player-platform={currentMusic?.platform} data-showcase-phase={showcase.phase} style={showcase.phase === 'showcase' ? { opacity: 0 } : undefined} inert={showcase.blocked} aria-hidden={showcase.blocked || undefined}>
       <PageScrollbar />
@@ -168,7 +168,7 @@ export default function App() {
       {mvVisualization && <div className="mv-visualizer"><AudioVisualizer session={visualizer.session} theme={theme} /></div>}
       {themePeekEnabled && <ThemePeek key={themePeek?.artwork ?? 'theme'} id={themePeek?.id} theme={theme} artwork={themePeek?.artwork} playerActive={Boolean(currentMusic) && !cinemaActive} onFinished={finishThemePeek} />}
     </div>
-    {showcase.enabled && <SprayReveal phase={showcase.phase} onComplete={showcase.finish} />}
+    {showcase.sprayEnabled && <SprayReveal phase={showcase.phase} onComplete={showcase.finish} />}
     </>
   )
 }
