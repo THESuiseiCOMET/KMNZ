@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" fill="none">
+  <defs>
+    <path id="plate" d="M43 70L76 64 94 69 122 59 154 63 177 57 203 61 231 51 258 55 282 48 319 54 347 44 375 49 401 43 432 48 459 41 487 48 514 44 540 54 564 51 589 62 581 85 591 105 585 129 596 148 589 171 594 195 584 214 587 239 565 244 546 255 518 250 497 264 466 259 444 267 417 261 389 270 359 262 332 269 306 261 278 270 248 262 225 270 197 260 169 265 145 256 119 262 99 251 74 255 69 240 46 239 53 217 42 195 49 173 39 151 47 126 41 105Z" />
+  </defs>
+  <use href="#plate" fill="#0b0b0c" stroke="#0b0b0c" stroke-width="13" stroke-linejoin="round" opacity=".5" transform="translate(4 6)" />
+  <use href="#plate" fill="#111113" stroke="#faf8ee" stroke-width="10" stroke-linejoin="round" />
+</svg>

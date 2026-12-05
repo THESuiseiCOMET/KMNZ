@@ -20,7 +20,7 @@ jobs:
     if: github.ref == 'refs/heads/分支'
     defaults:
       run:
-        working-directory: KMNZ2.0
+        working-directory: KMNZ
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: KMNZ2.0/package-lock.json
+          cache-dependency-path: KMNZ/package-lock.json
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -46,7 +46,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: KMNZ2.0/dist
+          path: KMNZ/dist
 
   deploy:
     needs: build

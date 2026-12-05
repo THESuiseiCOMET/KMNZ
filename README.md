@@ -12,7 +12,7 @@
 
 ```text
 KMNZ/
-├── KMNZ2.0/                 # 当前版本
+├── KMNZ/                 # 当前版本
 │   ├── src/                 # 网站源码
 │   ├── public/              # 静态资源
 │   ├── admin/               # 本地音乐管理工具
@@ -42,7 +42,7 @@ KMNZ/
 **环境要求：** Node.js 22
 
 ```bash
-cd KMNZ2.0
+cd KMNZ
 npm ci
 npm run dev
 ```
@@ -60,9 +60,9 @@ npm run preview
 
 网站通过 **GitHub Actions + GitHub Pages** 自动部署。
 
-- 构建目录：`KMNZ2.0/`
+- 构建目录：`KMNZ/`
 - 部署基础路径：`/KMNZ/`
-- 发布目录：`KMNZ2.0/dist/`
+- 发布目录：`KMNZ/dist/`
 - 部署工作流：`.github/workflows/deploy-pages.yml`
 
 仅发布 2.0 的生产构建产物。
@@ -73,9 +73,9 @@ npm run preview
 
 | 文档 | 内容 |
 |---|---|
-| [KMNZ 2.0 README](KMNZ2.0/README.md) | 项目架构、功能及开发说明 |
-| [File Map](KMNZ2.0/filemap.md) | 源码文件位置速查 |
-| [Music Discovery](KMNZ2.0/docs/music-discovery.md) | 音乐发现与审核流程 |
+| [KMNZ 2.0 README](KMNZ/README.md) | 项目架构、功能及开发说明 |
+| [File Map](KMNZ/filemap.md) | 源码文件位置速查 |
+| [Music Discovery](KMNZ/docs/music-discovery.md) | 音乐发现与审核流程 |
 
 ---
 
