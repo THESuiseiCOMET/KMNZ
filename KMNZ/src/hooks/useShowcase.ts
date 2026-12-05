@@ -68,7 +68,8 @@ export function useShowcase(initialPage: string) {
     if (phase === 'showcase') enterButton.current?.focus({ preventScroll: true })
     if (phase === 'console' && consoleFocus.current) {
       const target = consoleFocus.current.isConnected ? consoleFocus.current : returnButton.current
-      const visibleTarget = target?.getClientRects().length ? target : document.querySelector<HTMLButtonElement>('.nav-toggle')
+      const visibleTarget = target?.getClientRects().length ? target
+        : document.querySelector<HTMLButtonElement>('.site-header:not([inert]) .nav-link[aria-current="page"], .show-navigation')
       visibleTarget?.focus({ preventScroll: true })
       consoleFocus.current = null
     } else if (phase === 'console' && entered.current) {

@@ -2420,5 +2420,2685 @@
       "verifiedAt": "2026-11-02T15:05:17.190Z",
       "sourceUrl": "https://www.youtube.com/watch?v=bHOGAg9G7_8"
     }
+  },
+  "yt-admin-bd6174b6e0e0de69": {
+    "platformId": "D9l-5pYwHuA",
+    "publishedAt": {
+      "value": "2026-12-04T14:12:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=D9l-5pYwHuA"
+    }
+  },
+  "yt-admin-c5e35a1416a99054": {
+    "platformId": "UPD_DWKdk5s",
+    "publishedAt": {
+      "value": "2026-12-04T11:56:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=UPD_DWKdk5s"
+    }
+  },
+  "yt-admin-c2cd760d92342c70": {
+    "platformId": "jP8g4uP3C2s",
+    "publishedAt": {
+      "value": "2026-11-30T06:20:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=jP8g4uP3C2s"
+    }
+  },
+  "yt-admin-c21d8d9bece0507f": {
+    "platformId": "ep3lubaileo",
+    "publishedAt": {
+      "value": "2026-11-29T04:36:02Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ep3lubaileo"
+    }
+  },
+  "yt-admin-b8d03f33937d68c4": {
+    "platformId": "H7UwZkFgtXE",
+    "publishedAt": {
+      "value": "2026-11-28T18:28:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=H7UwZkFgtXE"
+    }
+  },
+  "yt-admin-67203895b1f4d93c": {
+    "platformId": "TMmFnPRW3nQ",
+    "publishedAt": {
+      "value": "2026-11-28T01:40:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=TMmFnPRW3nQ"
+    }
+  },
+  "yt-admin-b98f5193fb8945de": {
+    "platformId": "JF-CZ0gmfvU",
+    "publishedAt": {
+      "value": "2026-11-18T17:18:40Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=JF-CZ0gmfvU"
+    }
+  },
+  "yt-admin-4847ccf1049ec5ed": {
+    "platformId": "VY4E5w6hHXs",
+    "publishedAt": {
+      "value": "2026-11-18T06:57:25Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=VY4E5w6hHXs"
+    }
+  },
+  "yt-admin-c74f02cf97cbc5c2": {
+    "platformId": "2RdWy-IUzb4",
+    "publishedAt": {
+      "value": "2026-11-17T01:06:18Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=2RdWy-IUzb4"
+    }
+  },
+  "yt-admin-8b4f4d6b2e8bb4a1": {
+    "platformId": "WOgDQVcrcmk",
+    "publishedAt": {
+      "value": "2026-11-16T00:16:05Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=WOgDQVcrcmk"
+    }
+  },
+  "yt-admin-236700a4524a8ed6": {
+    "platformId": "oDcoL3KPWG0",
+    "publishedAt": {
+      "value": "2026-11-14T01:55:14Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=oDcoL3KPWG0"
+    }
+  },
+  "yt-admin-82e26d1e6b587498": {
+    "platformId": "gp7JPgcqqNE",
+    "publishedAt": {
+      "value": "2026-11-12T02:36:12Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=gp7JPgcqqNE"
+    }
+  },
+  "yt-admin-21dd8ae66381d235": {
+    "platformId": "ELUGl2v7EuQ",
+    "publishedAt": {
+      "value": "2026-11-09T12:09:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ELUGl2v7EuQ"
+    }
+  },
+  "yt-admin-ea317c268c782694": {
+    "platformId": "nIrMpYLCOc4",
+    "publishedAt": {
+      "value": "2026-11-07T04:51:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nIrMpYLCOc4"
+    }
+  },
+  "yt-admin-31f401ef671b472f": {
+    "platformId": "FAtbLJMCcIA",
+    "publishedAt": {
+      "value": "2026-11-05T21:53:03Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=FAtbLJMCcIA"
+    }
+  },
+  "yt-admin-8018b0dcc7cca476": {
+    "platformId": "ywhzkjtZrQ4",
+    "publishedAt": {
+      "value": "2026-11-05T02:31:26Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ywhzkjtZrQ4"
+    }
+  },
+  "yt-admin-136b378a217f715f": {
+    "platformId": "-8_kT1kFKF0",
+    "publishedAt": {
+      "value": "2026-11-03T04:40:29Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=-8_kT1kFKF0"
+    }
+  },
+  "yt-admin-7a55782dd4c3bc2c": {
+    "platformId": "Dv_D5JjdKXA",
+    "publishedAt": {
+      "value": "2026-10-08T13:37:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Dv_D5JjdKXA"
+    }
+  },
+  "yt-admin-e6d4d53678b6b409": {
+    "platformId": "IQk0Gn2xHhA",
+    "publishedAt": {
+      "value": "2026-10-08T00:44:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=IQk0Gn2xHhA"
+    }
+  },
+  "yt-admin-afb658095976a295": {
+    "platformId": "fUsyzJyLP88",
+    "publishedAt": {
+      "value": "2026-10-06T17:04:13Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=fUsyzJyLP88"
+    }
+  },
+  "yt-admin-f55c6955ea038c9a": {
+    "platformId": "jb8CYYRDMAg",
+    "publishedAt": {
+      "value": "2026-09-26T02:19:28Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=jb8CYYRDMAg"
+    }
+  },
+  "yt-admin-22ef0975cfc57085": {
+    "platformId": "vYYHHCZnn8Y",
+    "publishedAt": {
+      "value": "2026-09-25T17:52:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vYYHHCZnn8Y"
+    }
+  },
+  "yt-admin-219084439ed281f0": {
+    "platformId": "UZvVLSarrgk",
+    "publishedAt": {
+      "value": "2026-09-21T17:43:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=UZvVLSarrgk"
+    }
+  },
+  "yt-admin-adbd0fc2f60594b2": {
+    "platformId": "KjKFQat1mW0",
+    "publishedAt": {
+      "value": "2026-09-20T15:13:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=KjKFQat1mW0"
+    }
+  },
+  "yt-admin-c33483eae3d6d6ec": {
+    "platformId": "cKLhWWp1Vo4",
+    "publishedAt": {
+      "value": "2026-09-20T06:49:39Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=cKLhWWp1Vo4"
+    }
+  },
+  "yt-admin-1e6847872c24589f": {
+    "platformId": "3AAKkda3Bmg",
+    "publishedAt": {
+      "value": "2026-09-14T13:24:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=3AAKkda3Bmg"
+    }
+  },
+  "yt-admin-dd85035a016950c3": {
+    "platformId": "ar8C0Ue0cy8",
+    "publishedAt": {
+      "value": "2026-09-12T06:34:25Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ar8C0Ue0cy8"
+    }
+  },
+  "yt-admin-51d2da2d28989f20": {
+    "platformId": "B-sUk6sCUn8",
+    "publishedAt": {
+      "value": "2026-09-10T15:43:32Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=B-sUk6sCUn8"
+    }
+  },
+  "yt-admin-e044373fc901cb9e": {
+    "platformId": "eMhvc3OYZzI",
+    "publishedAt": {
+      "value": "2026-09-08T17:09:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=eMhvc3OYZzI"
+    }
+  },
+  "yt-admin-462509aaf2943187": {
+    "platformId": "KUkEJoFWsQY",
+    "publishedAt": {
+      "value": "2026-09-02T15:18:23Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=KUkEJoFWsQY"
+    }
+  },
+  "yt-admin-4cffe51664e78033": {
+    "platformId": "EzJ1PcdVZY4",
+    "publishedAt": {
+      "value": "2026-09-01T12:57:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=EzJ1PcdVZY4"
+    }
+  },
+  "yt-admin-880db5d4a86a3a7c": {
+    "platformId": "JIALpjQMB6w",
+    "publishedAt": {
+      "value": "2026-09-01T01:39:57Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=JIALpjQMB6w"
+    }
+  },
+  "yt-admin-b921ac19baf48997": {
+    "platformId": "R2wGgfz99J8",
+    "publishedAt": {
+      "value": "2026-08-31T02:37:56Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=R2wGgfz99J8"
+    }
+  },
+  "yt-admin-79aa17ec334c4abc": {
+    "platformId": "oEs1aBYKnrw",
+    "publishedAt": {
+      "value": "2026-08-26T01:10:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=oEs1aBYKnrw"
+    }
+  },
+  "yt-admin-a20a271cda5c3245": {
+    "platformId": "bxF9KVKvhK4",
+    "publishedAt": {
+      "value": "2026-08-25T19:10:28Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=bxF9KVKvhK4"
+    }
+  },
+  "yt-admin-5846f45993fbf9dd": {
+    "platformId": "Nk_C7jN-epA",
+    "publishedAt": {
+      "value": "2026-08-25T15:17:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Nk_C7jN-epA"
+    }
+  },
+  "yt-admin-6fc10d71f478c0e9": {
+    "platformId": "IUzo7xfS1fw",
+    "publishedAt": {
+      "value": "2026-08-25T13:40:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=IUzo7xfS1fw"
+    }
+  },
+  "yt-admin-d535bbfc029ecb1b": {
+    "platformId": "2xuCUpMXhHE",
+    "publishedAt": {
+      "value": "2026-08-24T18:00:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=2xuCUpMXhHE"
+    }
+  },
+  "yt-admin-6d3a1c72de2b5cee": {
+    "platformId": "5RmpattRGdA",
+    "publishedAt": {
+      "value": "2026-08-21T06:26:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=5RmpattRGdA"
+    }
+  },
+  "yt-admin-1acefce5dd015d3d": {
+    "platformId": "C8CQoUb0kzY",
+    "publishedAt": {
+      "value": "2026-08-20T16:11:38Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=C8CQoUb0kzY"
+    }
+  },
+  "yt-admin-d0d1a52f0d3feca9": {
+    "platformId": "ez-A-oqY0Zk",
+    "publishedAt": {
+      "value": "2026-08-20T01:17:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ez-A-oqY0Zk"
+    }
+  },
+  "yt-admin-8922fd88fcef55fd": {
+    "platformId": "mnssfGlRJzQ",
+    "publishedAt": {
+      "value": "2026-08-19T01:50:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=mnssfGlRJzQ"
+    }
+  },
+  "yt-admin-8bf6ee90ed528b26": {
+    "platformId": "Mx0VMlztbu0",
+    "publishedAt": {
+      "value": "2026-08-18T14:09:02Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Mx0VMlztbu0"
+    }
+  },
+  "yt-admin-467e4848e6dbe54c": {
+    "platformId": "4EmV_iakVag",
+    "publishedAt": {
+      "value": "2026-08-18T03:47:46Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=4EmV_iakVag"
+    }
+  },
+  "yt-admin-b9205325792e8917": {
+    "platformId": "6ExXTfHIB6c",
+    "publishedAt": {
+      "value": "2026-08-17T11:05:15Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=6ExXTfHIB6c"
+    }
+  },
+  "yt-admin-26776e42c937fe0b": {
+    "platformId": "9KhZRrYYQYo",
+    "publishedAt": {
+      "value": "2026-08-15T16:47:11Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=9KhZRrYYQYo"
+    }
+  },
+  "yt-admin-e2144691c6f8671d": {
+    "platformId": "IPVJij8EEHo",
+    "publishedAt": {
+      "value": "2026-08-09T19:21:23Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=IPVJij8EEHo"
+    }
+  },
+  "yt-admin-28f9f814c9350385": {
+    "platformId": "o29vokw-Mhs",
+    "publishedAt": {
+      "value": "2026-07-31T11:16:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=o29vokw-Mhs"
+    }
+  },
+  "yt-admin-058ed7c2b5d8631c": {
+    "platformId": "mYloID_oRLE",
+    "publishedAt": {
+      "value": "2026-07-30T17:56:36Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=mYloID_oRLE"
+    }
+  },
+  "yt-admin-bede22ba253ad5f6": {
+    "platformId": "nOph5ioYSOs",
+    "publishedAt": {
+      "value": "2026-07-29T15:03:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nOph5ioYSOs"
+    }
+  },
+  "yt-admin-9a87c68b45a1ee10": {
+    "platformId": "orTGFCsVdDY",
+    "publishedAt": {
+      "value": "2026-07-28T01:20:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=orTGFCsVdDY"
+    }
+  },
+  "yt-admin-0ae8453c9cdcfd88": {
+    "platformId": "lRSPHWBIZfg",
+    "publishedAt": {
+      "value": "2026-07-26T02:36:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=lRSPHWBIZfg"
+    }
+  },
+  "yt-admin-3053a71220b93b62": {
+    "platformId": "ZT83CbVQJ7g",
+    "publishedAt": {
+      "value": "2026-07-25T02:47:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZT83CbVQJ7g"
+    }
+  },
+  "yt-admin-d367af9de2e1eb71": {
+    "platformId": "6migLyI1a1U",
+    "publishedAt": {
+      "value": "2026-07-20T02:49:38Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=6migLyI1a1U"
+    }
+  },
+  "yt-admin-362c3ed424574281": {
+    "platformId": "76VHeYjUluQ",
+    "publishedAt": {
+      "value": "2026-07-18T01:38:43Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=76VHeYjUluQ"
+    }
+  },
+  "yt-admin-e8146f8b528f0498": {
+    "platformId": "aVQQoV36G44",
+    "publishedAt": {
+      "value": "2026-07-16T04:04:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=aVQQoV36G44"
+    }
+  },
+  "yt-admin-701a31718ee80e56": {
+    "platformId": "-h0E-xRODGo",
+    "publishedAt": {
+      "value": "2026-07-16T03:00:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=-h0E-xRODGo"
+    }
+  },
+  "yt-admin-c6fd74b388445352": {
+    "platformId": "lA2sVUe_6QA",
+    "publishedAt": {
+      "value": "2026-07-14T13:48:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=lA2sVUe_6QA"
+    }
+  },
+  "yt-admin-8c5ea2dc5fb3ce37": {
+    "platformId": "lHP7VYd55KE",
+    "publishedAt": {
+      "value": "2026-07-13T00:17:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=lHP7VYd55KE"
+    }
+  },
+  "yt-admin-e2b974550d5899a8": {
+    "platformId": "wRFEHB9QC1g",
+    "publishedAt": {
+      "value": "2026-07-11T18:16:22Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=wRFEHB9QC1g"
+    }
+  },
+  "yt-admin-bb6a0caace76fadb": {
+    "platformId": "QHUwexY_8jw",
+    "publishedAt": {
+      "value": "2026-07-08T05:46:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=QHUwexY_8jw"
+    }
+  },
+  "yt-admin-5482a4dd82cbbd1f": {
+    "platformId": "jUtunbcBUdw",
+    "publishedAt": {
+      "value": "2026-06-30T15:54:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=jUtunbcBUdw"
+    }
+  },
+  "yt-admin-a18e35659fedc654": {
+    "platformId": "opck-VtbFcM",
+    "publishedAt": {
+      "value": "2026-06-30T11:02:44Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=opck-VtbFcM"
+    }
+  },
+  "yt-admin-66c199cf30928477": {
+    "platformId": "30YjizvSkz8",
+    "publishedAt": {
+      "value": "2026-06-04T05:48:52Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=30YjizvSkz8"
+    }
+  },
+  "yt-admin-208a535bbe902a5f": {
+    "platformId": "1-JKnOuBBTw",
+    "publishedAt": {
+      "value": "2026-06-01T04:41:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=1-JKnOuBBTw"
+    }
+  },
+  "yt-admin-1fa7540aec08e379": {
+    "platformId": "LfJJ6BRfbvw",
+    "publishedAt": {
+      "value": "2026-05-29T11:23:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=LfJJ6BRfbvw"
+    }
+  },
+  "yt-admin-4c0dee450bada56b": {
+    "platformId": "-WZc3GVxydE",
+    "publishedAt": {
+      "value": "2026-05-29T02:42:04Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=-WZc3GVxydE"
+    }
+  },
+  "yt-admin-0805034d666882d4": {
+    "platformId": "l2jBhWoNnds",
+    "publishedAt": {
+      "value": "2026-05-21T01:09:28Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=l2jBhWoNnds"
+    }
+  },
+  "yt-admin-c00cb54c8a4420d2": {
+    "platformId": "qwF848mqY8g",
+    "publishedAt": {
+      "value": "2026-05-18T15:20:51Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=qwF848mqY8g"
+    }
+  },
+  "yt-admin-3419b895a306e3eb": {
+    "platformId": "jk_NJdXRXNE",
+    "publishedAt": {
+      "value": "2026-05-10T02:19:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=jk_NJdXRXNE"
+    }
+  },
+  "yt-admin-70c379c0b3b04020": {
+    "platformId": "rv287MVVOLQ",
+    "publishedAt": {
+      "value": "2026-05-01T05:45:15Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=rv287MVVOLQ"
+    }
+  },
+  "yt-admin-3be88e2d23e828e1": {
+    "platformId": "y29Pup5BE1o",
+    "publishedAt": {
+      "value": "2026-04-23T02:25:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=y29Pup5BE1o"
+    }
+  },
+  "yt-admin-44a316af33bb6796": {
+    "platformId": "9Z_2fts0SEU",
+    "publishedAt": {
+      "value": "2026-04-13T01:19:16Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=9Z_2fts0SEU"
+    }
+  },
+  "yt-admin-1be2989671f11c1c": {
+    "platformId": "qqWBz1Tuhlk",
+    "publishedAt": {
+      "value": "2026-04-05T01:28:49Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=qqWBz1Tuhlk"
+    }
+  },
+  "yt-admin-8c79fd3dd5c43462": {
+    "platformId": "CTRalRjP2Gk",
+    "publishedAt": {
+      "value": "2026-04-03T02:59:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=CTRalRjP2Gk"
+    }
+  },
+  "yt-admin-039a5739cbbb8b33": {
+    "platformId": "Aw2Ijjdf4HE",
+    "publishedAt": {
+      "value": "2026-03-31T01:39:32Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Aw2Ijjdf4HE"
+    }
+  },
+  "yt-admin-4493d648372d2e53": {
+    "platformId": "v6URikEm9Gw",
+    "publishedAt": {
+      "value": "2026-03-28T21:56:26Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=v6URikEm9Gw"
+    }
+  },
+  "yt-admin-623718acd989be2e": {
+    "platformId": "xIVC5wkWHZk",
+    "publishedAt": {
+      "value": "2026-03-28T03:49:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=xIVC5wkWHZk"
+    }
+  },
+  "yt-admin-6c7b135abb0f9a7a": {
+    "platformId": "FHoFxjx8QGU",
+    "publishedAt": {
+      "value": "2026-03-16T14:03:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=FHoFxjx8QGU"
+    }
+  },
+  "yt-admin-fac5a8a40e6f92d4": {
+    "platformId": "PHAaRh3j184",
+    "publishedAt": {
+      "value": "2026-03-16T01:29:36Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=PHAaRh3j184"
+    }
+  },
+  "yt-admin-ae8beeede49ee14b": {
+    "platformId": "lwSvzvFoqSQ",
+    "publishedAt": {
+      "value": "2026-03-13T12:12:58Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=lwSvzvFoqSQ"
+    }
+  },
+  "yt-admin-31415341e95b8efe": {
+    "platformId": "9JPVjKoaPXU",
+    "publishedAt": {
+      "value": "2026-03-11T18:06:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=9JPVjKoaPXU"
+    }
+  },
+  "yt-admin-b9c236ad052338d0": {
+    "platformId": "hJnz-aFdyik",
+    "publishedAt": {
+      "value": "2026-03-07T05:20:16Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=hJnz-aFdyik"
+    }
+  },
+  "yt-admin-398382d1bbbd2bb1": {
+    "platformId": "WFni4vcqReA",
+    "publishedAt": {
+      "value": "2026-02-25T14:12:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=WFni4vcqReA"
+    }
+  },
+  "yt-admin-4010b0adcf7e9cb0": {
+    "platformId": "NhoS2eK41E4",
+    "publishedAt": {
+      "value": "2026-02-20T02:32:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=NhoS2eK41E4"
+    }
+  },
+  "yt-admin-5a54c9fe9cfa88b0": {
+    "platformId": "OZgai4dQAxY",
+    "publishedAt": {
+      "value": "2026-02-18T00:01:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=OZgai4dQAxY"
+    }
+  },
+  "yt-admin-12f321cdbb2b0a50": {
+    "platformId": "mWH7tLmubng",
+    "publishedAt": {
+      "value": "2026-02-15T17:24:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=mWH7tLmubng"
+    }
+  },
+  "yt-admin-445996e75a87a98a": {
+    "platformId": "HjXzeRYGUv0",
+    "publishedAt": {
+      "value": "2026-02-15T07:49:37Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=HjXzeRYGUv0"
+    }
+  },
+  "yt-admin-d94a0933e613ebc8": {
+    "platformId": "xk5E9wDksYo",
+    "publishedAt": {
+      "value": "2026-02-13T01:55:49Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=xk5E9wDksYo"
+    }
+  },
+  "yt-admin-1d980a981e4d2bbd": {
+    "platformId": "CeOQFMZZ5x4",
+    "publishedAt": {
+      "value": "2026-02-12T00:05:40Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=CeOQFMZZ5x4"
+    }
+  },
+  "yt-admin-dcc0c4c6ab45b6e4": {
+    "platformId": "J0b-51fYsrI",
+    "publishedAt": {
+      "value": "2026-02-10T00:24:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=J0b-51fYsrI"
+    }
+  },
+  "yt-admin-55ce9edabbac8d94": {
+    "platformId": "UP1WF9LbS1w",
+    "publishedAt": {
+      "value": "2026-02-09T01:20:04Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=UP1WF9LbS1w"
+    }
+  },
+  "yt-admin-4bb4b0ee378c6185": {
+    "platformId": "6PehqLYSdgQ",
+    "publishedAt": {
+      "value": "2026-02-06T12:51:57Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=6PehqLYSdgQ"
+    }
+  },
+  "yt-admin-ab381462aaede27a": {
+    "platformId": "AvR1u00bm-0",
+    "publishedAt": {
+      "value": "2026-02-04T04:26:16Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=AvR1u00bm-0"
+    }
+  },
+  "yt-admin-327922d3f0d53ce5": {
+    "platformId": "hDQjiupDkXE",
+    "publishedAt": {
+      "value": "2026-01-31T22:41:03Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=hDQjiupDkXE"
+    }
+  },
+  "yt-admin-7034c8ff2e3e22c9": {
+    "platformId": "V4N33g6QfJY",
+    "publishedAt": {
+      "value": "2026-01-31T02:28:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=V4N33g6QfJY"
+    }
+  },
+  "yt-admin-4edc44092b202554": {
+    "platformId": "JkShbIHzfNE",
+    "publishedAt": {
+      "value": "2026-01-29T02:42:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=JkShbIHzfNE"
+    }
+  },
+  "yt-admin-71f06da3c324e24c": {
+    "platformId": "k1qbbIqD3CU",
+    "publishedAt": {
+      "value": "2026-01-25T01:45:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=k1qbbIqD3CU"
+    }
+  },
+  "yt-admin-1b5cbbe1b7d9944d": {
+    "platformId": "-_9D5xLVT9w",
+    "publishedAt": {
+      "value": "2026-01-24T02:52:33Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=-_9D5xLVT9w"
+    }
+  },
+  "yt-admin-09e6d14df8c9ade5": {
+    "platformId": "Vl-qjxrPjpg",
+    "publishedAt": {
+      "value": "2026-01-20T12:15:50Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Vl-qjxrPjpg"
+    }
+  },
+  "yt-admin-50f7d8b42aa9232e": {
+    "platformId": "1SJ1968mYkk",
+    "publishedAt": {
+      "value": "2026-01-18T00:55:23Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=1SJ1968mYkk"
+    }
+  },
+  "yt-admin-1c6db31670f74098": {
+    "platformId": "OtNIzhwo2o0",
+    "publishedAt": {
+      "value": "2026-01-17T16:23:22Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=OtNIzhwo2o0"
+    }
+  },
+  "yt-admin-5fc785c6c42b9a88": {
+    "platformId": "STB8LStWJmg",
+    "publishedAt": {
+      "value": "2026-01-14T14:32:10Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=STB8LStWJmg"
+    }
+  },
+  "yt-admin-cb0f86d0d50522ac": {
+    "platformId": "Mle-oU-7gsM",
+    "publishedAt": {
+      "value": "2026-01-14T01:56:26Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Mle-oU-7gsM"
+    }
+  },
+  "yt-admin-919484436054803a": {
+    "platformId": "uDvVIRppzoI",
+    "publishedAt": {
+      "value": "2026-01-10T17:56:08Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=uDvVIRppzoI"
+    }
+  },
+  "yt-admin-d59496ca5ee9efc5": {
+    "platformId": "wHolpjtQ0vE",
+    "publishedAt": {
+      "value": "2026-01-06T01:35:58Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=wHolpjtQ0vE"
+    }
+  },
+  "yt-admin-9d569d24ca46c6e0": {
+    "platformId": "_jgBHpaK4so",
+    "publishedAt": {
+      "value": "2025-12-31T03:51:56Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=_jgBHpaK4so"
+    }
+  },
+  "yt-admin-51e769366c3a6df8": {
+    "platformId": "SL1PpwmEVTo",
+    "publishedAt": {
+      "value": "2025-12-30T01:06:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=SL1PpwmEVTo"
+    }
+  },
+  "yt-admin-ca8f9a7647bfc9cf": {
+    "platformId": "aTxb1p0OKEI",
+    "publishedAt": {
+      "value": "2025-12-29T16:22:30Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=aTxb1p0OKEI"
+    }
+  },
+  "yt-admin-8113e6908f73a5f0": {
+    "platformId": "rZHGSEg7pjw",
+    "publishedAt": {
+      "value": "2025-12-27T04:06:22Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=rZHGSEg7pjw"
+    }
+  },
+  "yt-admin-b27f347c76d24bc8": {
+    "platformId": "qfjHpcx0LQY",
+    "publishedAt": {
+      "value": "2025-12-26T03:19:23Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=qfjHpcx0LQY"
+    }
+  },
+  "yt-admin-f2f977d33ea2f0e3": {
+    "platformId": "LqKdE2WAoQw",
+    "publishedAt": {
+      "value": "2025-12-25T01:34:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=LqKdE2WAoQw"
+    }
+  },
+  "yt-admin-953d8b5cd9b9c999": {
+    "platformId": "xxmK_KvQOFI",
+    "publishedAt": {
+      "value": "2025-12-24T16:11:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=xxmK_KvQOFI"
+    }
+  },
+  "yt-admin-12e8ff96ffd8b033": {
+    "platformId": "8rGDSgqH8FA",
+    "publishedAt": {
+      "value": "2025-12-23T18:03:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=8rGDSgqH8FA"
+    }
+  },
+  "yt-admin-5f2a6768f85d5d71": {
+    "platformId": "BQa_RpRTsHo",
+    "publishedAt": {
+      "value": "2025-12-21T16:01:59Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=BQa_RpRTsHo"
+    }
+  },
+  "yt-admin-b2d7faab9d5f519f": {
+    "platformId": "mi7RNO4i8pw",
+    "publishedAt": {
+      "value": "2025-12-19T02:45:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=mi7RNO4i8pw"
+    }
+  },
+  "yt-admin-7ac47d79123eff4c": {
+    "platformId": "mwqceeTko8s",
+    "publishedAt": {
+      "value": "2025-12-15T01:35:12Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=mwqceeTko8s"
+    }
+  },
+  "yt-admin-fcf2047863d4eeb5": {
+    "platformId": "weIiARDS9_c",
+    "publishedAt": {
+      "value": "2025-12-14T18:11:08Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=weIiARDS9_c"
+    }
+  },
+  "yt-admin-66f5de18a23afd5f": {
+    "platformId": "67Rx5HRqmVU",
+    "publishedAt": {
+      "value": "2025-12-09T10:29:37Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=67Rx5HRqmVU"
+    }
+  },
+  "yt-admin-ac8e657a36d3a962": {
+    "platformId": "HYyksa41wKk",
+    "publishedAt": {
+      "value": "2025-12-07T02:08:39Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=HYyksa41wKk"
+    }
+  },
+  "yt-admin-7b5faf02fae6e151": {
+    "platformId": "4ux7OsODXi8",
+    "publishedAt": {
+      "value": "2025-12-05T16:52:57Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=4ux7OsODXi8"
+    }
+  },
+  "yt-admin-83d10afcf9df94e5": {
+    "platformId": "FWfNA2Ckrv8",
+    "publishedAt": {
+      "value": "2025-12-05T02:52:39Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=FWfNA2Ckrv8"
+    }
+  },
+  "yt-admin-e4476971bed15b5c": {
+    "platformId": "PGL8lWB6KD8",
+    "publishedAt": {
+      "value": "2025-12-01T14:01:32Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=PGL8lWB6KD8"
+    }
+  },
+  "yt-admin-223d11a2ae3c7ca8": {
+    "platformId": "pYX7km1kLws",
+    "publishedAt": {
+      "value": "2025-11-29T20:33:38Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=pYX7km1kLws"
+    }
+  },
+  "yt-admin-3f9c0ad1b90ee094": {
+    "platformId": "HcbbRt0TsXg",
+    "publishedAt": {
+      "value": "2025-11-29T18:41:32Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=HcbbRt0TsXg"
+    }
+  },
+  "yt-admin-d62ad90bb9eac1c4": {
+    "platformId": "EG-pCrnvNLo",
+    "publishedAt": {
+      "value": "2025-11-28T11:38:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=EG-pCrnvNLo"
+    }
+  },
+  "yt-admin-36465b927a5ce979": {
+    "platformId": "p-leNeuC7GE",
+    "publishedAt": {
+      "value": "2025-11-25T14:50:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=p-leNeuC7GE"
+    }
+  },
+  "yt-admin-4a62daf4c7676fcc": {
+    "platformId": "gMqRa-zaHJ4",
+    "publishedAt": {
+      "value": "2025-11-25T11:55:30Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=gMqRa-zaHJ4"
+    }
+  },
+  "yt-admin-ff38022803727da2": {
+    "platformId": "2FV9pUqQWUc",
+    "publishedAt": {
+      "value": "2025-11-24T02:02:49Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=2FV9pUqQWUc"
+    }
+  },
+  "yt-admin-649e4590e6bcef94": {
+    "platformId": "fHU0g3NNWLM",
+    "publishedAt": {
+      "value": "2025-11-19T14:17:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=fHU0g3NNWLM"
+    }
+  },
+  "yt-admin-2a9e7d9e23d78e63": {
+    "platformId": "dhXJMdSl3Cw",
+    "publishedAt": {
+      "value": "2025-11-19T02:30:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=dhXJMdSl3Cw"
+    }
+  },
+  "yt-admin-ce1bde7bd6bf7020": {
+    "platformId": "5e-CkS_8XQ8",
+    "publishedAt": {
+      "value": "2025-11-18T02:28:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=5e-CkS_8XQ8"
+    }
+  },
+  "yt-admin-c48b326c25266753": {
+    "platformId": "TNp7n2UK8no",
+    "publishedAt": {
+      "value": "2025-11-15T18:35:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=TNp7n2UK8no"
+    }
+  },
+  "yt-admin-046a44016fe21552": {
+    "platformId": "w2l86lXnhEs",
+    "publishedAt": {
+      "value": "2025-11-13T13:31:11Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=w2l86lXnhEs"
+    }
+  },
+  "yt-admin-df6323d83066c200": {
+    "platformId": "RLEgO9Tzhdw",
+    "publishedAt": {
+      "value": "2025-11-12T02:54:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=RLEgO9Tzhdw"
+    }
+  },
+  "yt-admin-d33169f2e64ca2da": {
+    "platformId": "vicVQ_wa8yo",
+    "publishedAt": {
+      "value": "2025-11-11T02:41:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vicVQ_wa8yo"
+    }
+  },
+  "yt-admin-a8cf9345a13a241d": {
+    "platformId": "NntlCg7LbTg",
+    "publishedAt": {
+      "value": "2025-11-07T12:35:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=NntlCg7LbTg"
+    }
+  },
+  "yt-admin-c04b3b65877588e5": {
+    "platformId": "bAU0nuXEHLY",
+    "publishedAt": {
+      "value": "2025-11-07T03:31:18Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=bAU0nuXEHLY"
+    }
+  },
+  "yt-admin-90a6088ce525acf3": {
+    "platformId": "Mj7CaFUw3Io",
+    "publishedAt": {
+      "value": "2025-11-04T02:48:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Mj7CaFUw3Io"
+    }
+  },
+  "yt-admin-8dd48d2e9b2bce1c": {
+    "platformId": "MHCOt9V6YRM",
+    "publishedAt": {
+      "value": "2025-11-01T18:13:34Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=MHCOt9V6YRM"
+    }
+  },
+  "yt-admin-60e92e399b9c4257": {
+    "platformId": "Aw29VuRH-r4",
+    "publishedAt": {
+      "value": "2025-10-28T03:03:27Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Aw29VuRH-r4"
+    }
+  },
+  "yt-admin-9dff63b7b66d6358": {
+    "platformId": "IiMO26zU0WY",
+    "publishedAt": {
+      "value": "2025-10-26T14:34:27Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=IiMO26zU0WY"
+    }
+  },
+  "yt-admin-17f3bbc7a1d83742": {
+    "platformId": "oo03tUJDNuI",
+    "publishedAt": {
+      "value": "2025-10-24T01:41:56Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=oo03tUJDNuI"
+    }
+  },
+  "yt-admin-d275bcf5c1892427": {
+    "platformId": "qHtq8J-6ztc",
+    "publishedAt": {
+      "value": "2025-10-23T00:46:58Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=qHtq8J-6ztc"
+    }
+  },
+  "yt-admin-c009224a5f91279b": {
+    "platformId": "IeYQJtWKwjA",
+    "publishedAt": {
+      "value": "2025-10-21T14:13:28Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=IeYQJtWKwjA"
+    }
+  },
+  "yt-admin-e93bebbca015cc5e": {
+    "platformId": "nyMHyPVragQ",
+    "publishedAt": {
+      "value": "2025-10-21T01:56:50Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nyMHyPVragQ"
+    }
+  },
+  "yt-admin-98c839af8b6b070d": {
+    "platformId": "cGzYt5xyyl4",
+    "publishedAt": {
+      "value": "2025-10-18T00:12:08Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=cGzYt5xyyl4"
+    }
+  },
+  "yt-admin-4e5661cb28ba2e68": {
+    "platformId": "x_pickjx6Mc",
+    "publishedAt": {
+      "value": "2025-10-17T01:08:53Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=x_pickjx6Mc"
+    }
+  },
+  "yt-admin-9a132cb0775b1bc7": {
+    "platformId": "OTDXee3b1TA",
+    "publishedAt": {
+      "value": "2025-10-12T02:33:19Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=OTDXee3b1TA"
+    }
+  },
+  "yt-admin-96ea8f0805aa5a77": {
+    "platformId": "U-pf-oUmdmE",
+    "publishedAt": {
+      "value": "2025-10-09T01:55:18Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=U-pf-oUmdmE"
+    }
+  },
+  "yt-admin-72f75eb3b85e0bf3": {
+    "platformId": "s5eZJHUgZcU",
+    "publishedAt": {
+      "value": "2025-10-07T02:26:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=s5eZJHUgZcU"
+    }
+  },
+  "yt-admin-56c0acb0896a388f": {
+    "platformId": "7gZKDSqfwnM",
+    "publishedAt": {
+      "value": "2025-10-01T02:10:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=7gZKDSqfwnM"
+    }
+  },
+  "yt-admin-a3291c198e215c2a": {
+    "platformId": "nP603f4kC34",
+    "publishedAt": {
+      "value": "2025-09-29T14:53:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nP603f4kC34"
+    }
+  },
+  "yt-admin-c97a0f18f499fe01": {
+    "platformId": "QBaKYqLd0bQ",
+    "publishedAt": {
+      "value": "2025-09-27T03:01:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=QBaKYqLd0bQ"
+    }
+  },
+  "yt-admin-64a81e122c4d7715": {
+    "platformId": "_aBAlENm7rU",
+    "publishedAt": {
+      "value": "2025-09-25T03:07:39Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=_aBAlENm7rU"
+    }
+  },
+  "yt-admin-9f324eb80effb055": {
+    "platformId": "O9CmnePAyVI",
+    "publishedAt": {
+      "value": "2025-09-22T16:27:47Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=O9CmnePAyVI"
+    }
+  },
+  "yt-admin-86082f7fa7f23264": {
+    "platformId": "dShKcCY4SlI",
+    "publishedAt": {
+      "value": "2025-09-21T03:44:12Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=dShKcCY4SlI"
+    }
+  },
+  "yt-admin-b8524a44faad669c": {
+    "platformId": "nPZ4FliLjZs",
+    "publishedAt": {
+      "value": "2025-09-16T16:15:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nPZ4FliLjZs"
+    }
+  },
+  "yt-admin-e3417c553d0869a8": {
+    "platformId": "YyU1rtdU13I",
+    "publishedAt": {
+      "value": "2025-09-15T02:41:36Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=YyU1rtdU13I"
+    }
+  },
+  "yt-admin-a4a5e9fd40936a4a": {
+    "platformId": "yJ7_2c3Q0YA",
+    "publishedAt": {
+      "value": "2025-09-08T00:24:13Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=yJ7_2c3Q0YA"
+    }
+  },
+  "yt-admin-a67df56e1ef80a8b": {
+    "platformId": "21R5zO3qjac",
+    "publishedAt": {
+      "value": "2025-09-03T03:00:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=21R5zO3qjac"
+    }
+  },
+  "yt-admin-86fd06e08fa05088": {
+    "platformId": "PBUs7QVKTRU",
+    "publishedAt": {
+      "value": "2025-09-01T01:14:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=PBUs7QVKTRU"
+    }
+  },
+  "yt-admin-00e587d4a9a692e6": {
+    "platformId": "Yqu42vM3MPY",
+    "publishedAt": {
+      "value": "2025-08-27T14:54:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Yqu42vM3MPY"
+    }
+  },
+  "yt-admin-d038446aa0bcdc71": {
+    "platformId": "q3D0orgiiR8",
+    "publishedAt": {
+      "value": "2025-08-25T15:27:39Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=q3D0orgiiR8"
+    }
+  },
+  "yt-admin-660956aed7a4ca1b": {
+    "platformId": "5b7Lf41sE84",
+    "publishedAt": {
+      "value": "2025-08-25T04:57:27Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=5b7Lf41sE84"
+    }
+  },
+  "yt-admin-c991ace6f7b5b561": {
+    "platformId": "RNIAyBUBycQ",
+    "publishedAt": {
+      "value": "2025-08-22T01:20:58Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=RNIAyBUBycQ"
+    }
+  },
+  "yt-admin-3d652b9da94d8743": {
+    "platformId": "Sr9ua32Sp48",
+    "publishedAt": {
+      "value": "2025-08-22T00:28:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Sr9ua32Sp48"
+    }
+  },
+  "yt-admin-ae214c3128421a29": {
+    "platformId": "FJL0qkaKDU4",
+    "publishedAt": {
+      "value": "2025-08-20T15:18:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=FJL0qkaKDU4"
+    }
+  },
+  "yt-admin-8ada620068dabbef": {
+    "platformId": "pIevCocEW84",
+    "publishedAt": {
+      "value": "2025-08-19T01:53:12Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=pIevCocEW84"
+    }
+  },
+  "yt-admin-20a734490b726f17": {
+    "platformId": "MnYBSmPZ5w0",
+    "publishedAt": {
+      "value": "2025-08-18T01:48:28Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=MnYBSmPZ5w0"
+    }
+  },
+  "yt-admin-6c64deeba4da6049": {
+    "platformId": "vzhZ2v_JwKA",
+    "publishedAt": {
+      "value": "2025-08-12T12:58:21Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vzhZ2v_JwKA"
+    }
+  },
+  "yt-admin-c2c6ce1c0f6c6621": {
+    "platformId": "g3X6M-c-JOY",
+    "publishedAt": {
+      "value": "2025-08-08T02:39:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=g3X6M-c-JOY"
+    }
+  },
+  "yt-admin-e16d75fd258901ae": {
+    "platformId": "J9dkz-_lSGQ",
+    "publishedAt": {
+      "value": "2025-08-06T04:11:11Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=J9dkz-_lSGQ"
+    }
+  },
+  "yt-admin-99433affcc2439b2": {
+    "platformId": "JymXtAyG_44",
+    "publishedAt": {
+      "value": "2025-08-04T15:28:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=JymXtAyG_44"
+    }
+  },
+  "yt-admin-b292c2a9791b9a16": {
+    "platformId": "XULlDmdR7CM",
+    "publishedAt": {
+      "value": "2025-08-02T01:52:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=XULlDmdR7CM"
+    }
+  },
+  "yt-admin-5db7d92e90d7a42d": {
+    "platformId": "RMX0uI9ObZQ",
+    "publishedAt": {
+      "value": "2025-07-29T22:58:38Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=RMX0uI9ObZQ"
+    }
+  },
+  "yt-admin-2e44a559909504b7": {
+    "platformId": "Y3aeuBD5yys",
+    "publishedAt": {
+      "value": "2025-07-21T15:14:10Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Y3aeuBD5yys"
+    }
+  },
+  "yt-admin-5002699a9c614299": {
+    "platformId": "pigtglicoS4",
+    "publishedAt": {
+      "value": "2025-07-19T17:20:22Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=pigtglicoS4"
+    }
+  },
+  "yt-admin-76092f7f6a73c4e8": {
+    "platformId": "F4TQQQ3BESo",
+    "publishedAt": {
+      "value": "2025-07-17T01:42:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=F4TQQQ3BESo"
+    }
+  },
+  "yt-admin-1245ea5acbd127da": {
+    "platformId": "ZR-GCdpRi-0",
+    "publishedAt": {
+      "value": "2025-07-16T01:04:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZR-GCdpRi-0"
+    }
+  },
+  "yt-admin-e457bc8432f292f5": {
+    "platformId": "aQUpyZ9_vEI",
+    "publishedAt": {
+      "value": "2025-07-09T03:00:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=aQUpyZ9_vEI"
+    }
+  },
+  "yt-admin-157e2550df8c6a43": {
+    "platformId": "wptd2hCzUNg",
+    "publishedAt": {
+      "value": "2025-07-07T04:46:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=wptd2hCzUNg"
+    }
+  },
+  "yt-admin-29e911920a66fb67": {
+    "platformId": "vKDBkRkbZWw",
+    "publishedAt": {
+      "value": "2025-07-07T00:15:40Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vKDBkRkbZWw"
+    }
+  },
+  "yt-admin-5f74f967f690f2a5": {
+    "platformId": "4RXPyCu2uO8",
+    "publishedAt": {
+      "value": "2025-06-29T18:24:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=4RXPyCu2uO8"
+    }
+  },
+  "yt-admin-e72b526c6651e4a2": {
+    "platformId": "Epb_1f7HGAs",
+    "publishedAt": {
+      "value": "2025-06-22T11:22:40Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Epb_1f7HGAs"
+    }
+  },
+  "yt-admin-3d771a7a66d29c7a": {
+    "platformId": "SW3m6nFxTS0",
+    "publishedAt": {
+      "value": "2025-06-22T00:05:43Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=SW3m6nFxTS0"
+    }
+  },
+  "yt-admin-09710f00d89a89dd": {
+    "platformId": "D7I7_1yDoPI",
+    "publishedAt": {
+      "value": "2025-06-21T18:04:33Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=D7I7_1yDoPI"
+    }
+  },
+  "yt-admin-8b38511a82034130": {
+    "platformId": "x1SgaZZiMXc",
+    "publishedAt": {
+      "value": "2025-06-21T01:27:30Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=x1SgaZZiMXc"
+    }
+  },
+  "yt-admin-eec309d4a9cc80d5": {
+    "platformId": "BzUpcnYctgM",
+    "publishedAt": {
+      "value": "2025-06-16T12:00:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=BzUpcnYctgM"
+    }
+  },
+  "yt-admin-811e5f35854aa89e": {
+    "platformId": "aMEria-w1xw",
+    "publishedAt": {
+      "value": "2025-06-15T00:37:41Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=aMEria-w1xw"
+    }
+  },
+  "yt-admin-25015d6bbb16f52d": {
+    "platformId": "nGgvIzuhx8Q",
+    "publishedAt": {
+      "value": "2025-06-10T02:08:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nGgvIzuhx8Q"
+    }
+  },
+  "yt-admin-8e236c50aefc84db": {
+    "platformId": "uudR9qEwDfQ",
+    "publishedAt": {
+      "value": "2025-06-06T01:22:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=uudR9qEwDfQ"
+    }
+  },
+  "yt-admin-f52bb709320142bb": {
+    "platformId": "dOUF3k49zfk",
+    "publishedAt": {
+      "value": "2025-06-03T15:08:36Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=dOUF3k49zfk"
+    }
+  },
+  "yt-admin-ad71c209f8758e70": {
+    "platformId": "cDebsTQBJ00",
+    "publishedAt": {
+      "value": "2025-05-28T01:47:55Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=cDebsTQBJ00"
+    }
+  },
+  "yt-admin-25c7406b9fc09c57": {
+    "platformId": "nPN2CZhAupM",
+    "publishedAt": {
+      "value": "2025-05-21T02:47:16Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=nPN2CZhAupM"
+    }
+  },
+  "yt-admin-7710c2ab69fcb71a": {
+    "platformId": "OgsIB0YCgsI",
+    "publishedAt": {
+      "value": "2025-05-17T02:58:33Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=OgsIB0YCgsI"
+    }
+  },
+  "yt-admin-fae0ae2759b4ee2c": {
+    "platformId": "UGClGPy4znc",
+    "publishedAt": {
+      "value": "2025-05-16T00:15:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=UGClGPy4znc"
+    }
+  },
+  "yt-admin-1ea31873e5bd6fd7": {
+    "platformId": "vOmDMkPLdy0",
+    "publishedAt": {
+      "value": "2025-05-10T21:07:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vOmDMkPLdy0"
+    }
+  },
+  "yt-admin-d27114fe08c50000": {
+    "platformId": "tAiZJQkX4wI",
+    "publishedAt": {
+      "value": "2025-05-10T02:41:48Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=tAiZJQkX4wI"
+    }
+  },
+  "yt-admin-43f25b1b7b50bd18": {
+    "platformId": "NEBrR-g_CF8",
+    "publishedAt": {
+      "value": "2025-05-06T13:16:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=NEBrR-g_CF8"
+    }
+  },
+  "yt-admin-a4090355e17b6b2e": {
+    "platformId": "6IILmOoyOjE",
+    "publishedAt": {
+      "value": "2025-05-02T22:17:29Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=6IILmOoyOjE"
+    }
+  },
+  "yt-admin-e743cfe02a7835ee": {
+    "platformId": "99gcHwDoV4Y",
+    "publishedAt": {
+      "value": "2025-05-01T01:54:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=99gcHwDoV4Y"
+    }
+  },
+  "yt-admin-61fd8ad20c28bdf5": {
+    "platformId": "0eE6AncZbxU",
+    "publishedAt": {
+      "value": "2025-04-28T01:59:57Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=0eE6AncZbxU"
+    }
+  },
+  "yt-admin-cce7f003e61b05aa": {
+    "platformId": "Wsc-vwcc3p4",
+    "publishedAt": {
+      "value": "2025-04-27T03:25:38Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Wsc-vwcc3p4"
+    }
+  },
+  "yt-admin-3dafbbc6943707d8": {
+    "platformId": "Iv7flN4-E7k",
+    "publishedAt": {
+      "value": "2025-04-23T03:03:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Iv7flN4-E7k"
+    }
+  },
+  "yt-admin-ebdd7572a3aab74d": {
+    "platformId": "4jk30l6Y8lY",
+    "publishedAt": {
+      "value": "2025-04-21T11:46:30Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=4jk30l6Y8lY"
+    }
+  },
+  "yt-admin-79aef53214287a88": {
+    "platformId": "XffBkpV7fJU",
+    "publishedAt": {
+      "value": "2025-04-18T01:43:29Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=XffBkpV7fJU"
+    }
+  },
+  "yt-admin-537e46c4c6a9367d": {
+    "platformId": "RKZLTPg2NSY",
+    "publishedAt": {
+      "value": "2025-04-15T14:11:52Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=RKZLTPg2NSY"
+    }
+  },
+  "yt-admin-0bd92c17e2bccbda": {
+    "platformId": "POwkkwCF3pQ",
+    "publishedAt": {
+      "value": "2025-04-14T02:19:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=POwkkwCF3pQ"
+    }
+  },
+  "yt-admin-e6fcc61661b7ad94": {
+    "platformId": "RProC7wuYII",
+    "publishedAt": {
+      "value": "2025-04-11T02:01:05Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=RProC7wuYII"
+    }
+  },
+  "yt-admin-8f261427dcc095b0": {
+    "platformId": "_sxQ_ypW5a4",
+    "publishedAt": {
+      "value": "2025-04-09T01:02:20Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=_sxQ_ypW5a4"
+    }
+  },
+  "yt-admin-4b442c10d52d2918": {
+    "platformId": "qFTr4AG9lvE",
+    "publishedAt": {
+      "value": "2025-04-04T02:08:21Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=qFTr4AG9lvE"
+    }
+  },
+  "yt-admin-c2a3b87a23102988": {
+    "platformId": "owPJV2NSLXU",
+    "publishedAt": {
+      "value": "2025-04-03T03:35:15Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=owPJV2NSLXU"
+    }
+  },
+  "yt-admin-f30bbae364a9253a": {
+    "platformId": "LTNf_4NoYSs",
+    "publishedAt": {
+      "value": "2025-03-31T16:08:35Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=LTNf_4NoYSs"
+    }
+  },
+  "yt-admin-d573fefc2fc01837": {
+    "platformId": "hlaR47SQrUg",
+    "publishedAt": {
+      "value": "2025-03-28T13:30:10Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=hlaR47SQrUg"
+    }
+  },
+  "yt-admin-beb43f0da4b3a93f": {
+    "platformId": "Y0LyR2GY_As",
+    "publishedAt": {
+      "value": "2025-03-27T00:34:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Y0LyR2GY_As"
+    }
+  },
+  "yt-admin-d006fc56651bc425": {
+    "platformId": "d4fSZe5_PrQ",
+    "publishedAt": {
+      "value": "2025-03-22T02:04:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=d4fSZe5_PrQ"
+    }
+  },
+  "yt-admin-c0c7aff7e651ccb0": {
+    "platformId": "-67cHNiE_vA",
+    "publishedAt": {
+      "value": "2025-03-18T02:30:02Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=-67cHNiE_vA"
+    }
+  },
+  "yt-admin-5a973429c65e553e": {
+    "platformId": "st-sdEyqMVs",
+    "publishedAt": {
+      "value": "2025-03-09T02:31:44Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=st-sdEyqMVs"
+    }
+  },
+  "yt-admin-2c526b9bb965d7a6": {
+    "platformId": "s7RU16ipA3o",
+    "publishedAt": {
+      "value": "2025-03-06T02:28:46Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=s7RU16ipA3o"
+    }
+  },
+  "yt-admin-19d762e093968747": {
+    "platformId": "QhBLIOFIq3I",
+    "publishedAt": {
+      "value": "2025-03-04T00:19:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=QhBLIOFIq3I"
+    }
+  },
+  "yt-admin-40a6f366e7b0affb": {
+    "platformId": "t0tpAc1aG0U",
+    "publishedAt": {
+      "value": "2025-03-03T05:14:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=t0tpAc1aG0U"
+    }
+  },
+  "yt-admin-1289196c2b766936": {
+    "platformId": "iJ1WLQ3Z3f8",
+    "publishedAt": {
+      "value": "2025-03-01T02:28:18Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=iJ1WLQ3Z3f8"
+    }
+  },
+  "yt-admin-4d4706527f518b40": {
+    "platformId": "QYuKq3z3Vfo",
+    "publishedAt": {
+      "value": "2025-02-27T01:49:45Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=QYuKq3z3Vfo"
+    }
+  },
+  "yt-admin-525398bd711dda9d": {
+    "platformId": "AlHwom69EwM",
+    "publishedAt": {
+      "value": "2025-02-22T02:49:49Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T11:52:43.210Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=AlHwom69EwM"
+    }
+  },
+  "yt-admin-9d4ec977293ebbbc": {
+    "platformId": "o7BlmQM5gUQ",
+    "publishedAt": {
+      "value": "2026-11-20T10:00:05Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=o7BlmQM5gUQ"
+    }
+  },
+  "yt-admin-e491018e3434191a": {
+    "platformId": "f5-AxU3fi4w",
+    "publishedAt": {
+      "value": "2026-10-23T15:06:40Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=f5-AxU3fi4w"
+    }
+  },
+  "yt-admin-210233c8df20dedd": {
+    "platformId": "vsTBz97qQqo",
+    "publishedAt": {
+      "value": "2026-08-21T04:30:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=vsTBz97qQqo"
+    }
+  },
+  "yt-admin-847c2f4d11ef5407": {
+    "platformId": "BM4--g5M6vg",
+    "publishedAt": {
+      "value": "2026-05-08T09:00:26Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=BM4--g5M6vg"
+    }
+  },
+  "yt-admin-85530afd9c121aaf": {
+    "platformId": "YwJcmAEwc4s",
+    "publishedAt": {
+      "value": "2025-12-15T10:00:56Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=YwJcmAEwc4s"
+    }
+  },
+  "yt-admin-de0fec53f69062c6": {
+    "platformId": "m7WwlJ9DhU0",
+    "publishedAt": {
+      "value": "2025-09-22T09:01:14Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=m7WwlJ9DhU0"
+    }
+  },
+  "yt-admin-b5ad8fe4c27fb5d2": {
+    "platformId": "bIL2tMw1A5I",
+    "publishedAt": {
+      "value": "2025-08-29T02:30:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=bIL2tMw1A5I"
+    }
+  },
+  "yt-admin-480891b36be4adaf": {
+    "platformId": "92uYnHFdqv4",
+    "publishedAt": {
+      "value": "2025-08-14T08:30:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=92uYnHFdqv4"
+    }
+  },
+  "yt-admin-b8703db286af2141": {
+    "platformId": "5wf00wNlTAU",
+    "publishedAt": {
+      "value": "2025-07-05T11:00:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=5wf00wNlTAU"
+    }
+  },
+  "yt-admin-45c460807506f104": {
+    "platformId": "uhmbFmECwZc",
+    "publishedAt": {
+      "value": "2025-05-16T11:00:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=uhmbFmECwZc"
+    }
+  },
+  "yt-admin-05cee37470a26ccf": {
+    "platformId": "sNV1zsMll6A",
+    "publishedAt": {
+      "value": "2025-04-03T12:00:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=sNV1zsMll6A"
+    }
+  },
+  "yt-admin-02d764d3231d6b21": {
+    "platformId": "GR83ymvx1H8",
+    "publishedAt": {
+      "value": "2025-03-18T12:00:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=GR83ymvx1H8"
+    }
+  },
+  "yt-admin-0e598e1194bb3775": {
+    "platformId": "J_o5CAOrNkQ",
+    "publishedAt": {
+      "value": "2024-10-12T12:00:31Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=J_o5CAOrNkQ"
+    }
+  },
+  "yt-admin-7b06df9c91a3bf82": {
+    "platformId": "rSA4PbWG5lM",
+    "publishedAt": {
+      "value": "2023-08-26T12:00:42Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=rSA4PbWG5lM"
+    }
+  },
+  "yt-admin-f797547200a55ccc": {
+    "platformId": "0FK-xwnLOUw",
+    "publishedAt": {
+      "value": "2022-12-18T12:28:24Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=0FK-xwnLOUw"
+    }
+  },
+  "yt-admin-f82e15b071a02bb5": {
+    "platformId": "kT8uQtLqU1w",
+    "publishedAt": {
+      "value": "2022-08-11T12:02:25Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=kT8uQtLqU1w"
+    }
+  },
+  "yt-admin-7bb3654e8908cb97": {
+    "platformId": "97YrIbjFG-o",
+    "publishedAt": {
+      "value": "2022-07-02T12:00:07Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=97YrIbjFG-o"
+    }
+  },
+  "yt-admin-23f989ecd817ea94": {
+    "platformId": "GpC4W0oJgZg",
+    "publishedAt": {
+      "value": "2021-09-08T11:01:43Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=GpC4W0oJgZg"
+    }
+  },
+  "yt-admin-2cbb7502f760aa1d": {
+    "platformId": "YmsDX4IsWV0",
+    "publishedAt": {
+      "value": "2021-07-20T12:00:13Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=YmsDX4IsWV0"
+    }
+  },
+  "yt-admin-10c96d5ca6a6b580": {
+    "platformId": "lFmEncK_J1U",
+    "publishedAt": {
+      "value": "2021-07-01T12:00:16Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=lFmEncK_J1U"
+    }
+  },
+  "yt-admin-f96ddbe6c6526506": {
+    "platformId": "62Op9NyvuxQ",
+    "publishedAt": {
+      "value": "2021-06-01T12:00:04Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=62Op9NyvuxQ"
+    }
+  },
+  "yt-admin-9425db918a3b07fb": {
+    "platformId": "gHHVsuDRHMI",
+    "publishedAt": {
+      "value": "2021-04-22T12:00:14Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=gHHVsuDRHMI"
+    }
+  },
+  "yt-admin-31d9b46cbd182d1d": {
+    "platformId": "GbmYXbdcSSs",
+    "publishedAt": {
+      "value": "2021-02-02T12:00:04Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=GbmYXbdcSSs"
+    }
+  },
+  "yt-admin-992cd9e70b685b44": {
+    "platformId": "wzcrlBSW-v4",
+    "publishedAt": {
+      "value": "2020-10-23T12:00:22Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=wzcrlBSW-v4"
+    }
+  },
+  "yt-admin-3969517dfd1293f1": {
+    "platformId": "M-ZOorwwAqY",
+    "publishedAt": {
+      "value": "2020-10-12T12:00:05Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=M-ZOorwwAqY"
+    }
+  },
+  "yt-admin-8cd73955c9470101": {
+    "platformId": "auuXEgkJNZE",
+    "publishedAt": {
+      "value": "2020-08-14T12:00:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=auuXEgkJNZE"
+    }
+  },
+  "yt-admin-4b0ad808724f5734": {
+    "platformId": "Ds176QXftgw",
+    "publishedAt": {
+      "value": "2020-04-12T12:00:05Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Ds176QXftgw"
+    }
+  },
+  "yt-admin-e58fcad93d13b2b2": {
+    "platformId": "sVSfIz-KLlE",
+    "publishedAt": {
+      "value": "2020-03-20T11:00:43Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=sVSfIz-KLlE"
+    }
+  },
+  "yt-admin-3a3d40f33c8b8b53": {
+    "platformId": "jlIAR_5LXss",
+    "publishedAt": {
+      "value": "2020-02-23T12:47:34Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=jlIAR_5LXss"
+    }
+  },
+  "yt-admin-6a12e1eb212d0fe5": {
+    "platformId": "NLaxDNXu01Y",
+    "publishedAt": {
+      "value": "2019-12-29T11:00:08Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=NLaxDNXu01Y"
+    }
+  },
+  "yt-admin-54e7e612adde938d": {
+    "platformId": "MmnjbLR6XY0",
+    "publishedAt": {
+      "value": "2019-10-31T10:00:08Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=MmnjbLR6XY0"
+    }
+  },
+  "yt-admin-3e1295306a77b377": {
+    "platformId": "TW1k5JEoXf4",
+    "publishedAt": {
+      "value": "2019-10-01T11:00:06Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=TW1k5JEoXf4"
+    }
+  },
+  "yt-admin-0f112cc846463f15": {
+    "platformId": "aBIo8GVVarU",
+    "publishedAt": {
+      "value": "2019-09-09T12:30:12Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=aBIo8GVVarU"
+    }
+  },
+  "yt-admin-bb6fb3ca92cdd882": {
+    "platformId": "FtsefkeIE7k",
+    "publishedAt": {
+      "value": "2019-08-28T11:32:17Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=FtsefkeIE7k"
+    }
+  },
+  "yt-admin-78b09792de5a8149": {
+    "platformId": "UKtGfotTHsg",
+    "publishedAt": {
+      "value": "2019-08-05T09:00:46Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=UKtGfotTHsg"
+    }
+  },
+  "yt-admin-c63341b48dc91886": {
+    "platformId": "Yl7VAgXkxIg",
+    "publishedAt": {
+      "value": "2019-05-15T12:01:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Yl7VAgXkxIg"
+    }
+  },
+  "yt-admin-24c63f16fec7e3ae": {
+    "platformId": "8WRdfXYwuWU",
+    "publishedAt": {
+      "value": "2018-12-25T12:00:09Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=8WRdfXYwuWU"
+    }
+  },
+  "yt-admin-ed9d798b33309c9b": {
+    "platformId": "NXwcJa73BoU",
+    "publishedAt": {
+      "value": "2018-10-31T12:25:56Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=NXwcJa73BoU"
+    }
+  },
+  "yt-admin-b40f6ecf0284b1b6": {
+    "platformId": "Kw7y012xO7Y",
+    "publishedAt": {
+      "value": "2018-10-17T12:09:54Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=Kw7y012xO7Y"
+    }
+  },
+  "yt-admin-1cd646cbf11ea164": {
+    "platformId": "BhWq-ceJa5k",
+    "publishedAt": {
+      "value": "2018-10-04T12:00:00Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=BhWq-ceJa5k"
+    }
+  },
+  "yt-admin-5721aeedac5fdfe7": {
+    "platformId": "CEO2EOPJ25A",
+    "publishedAt": {
+      "value": "2018-10-03T11:24:30Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=CEO2EOPJ25A"
+    }
+  },
+  "yt-admin-34fa5b949822a9dc": {
+    "platformId": "VFkUSaO8cqQ",
+    "publishedAt": {
+      "value": "2018-08-14T15:22:47Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=VFkUSaO8cqQ"
+    }
+  },
+  "yt-admin-b915ef64b20eb006": {
+    "platformId": "s-Dzjq9SdwU",
+    "publishedAt": {
+      "value": "2018-06-22T07:39:01Z",
+      "source": "youtube-data-api",
+      "status": "verified",
+      "verifiedAt": "2026-12-05T12:25:16.461Z",
+      "sourceUrl": "https://www.youtube.com/watch?v=s-Dzjq9SdwU"
+    }
   }
 }

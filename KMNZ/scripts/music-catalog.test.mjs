@@ -137,10 +137,16 @@ test('remixes, studio live sessions, 2025 versions and same-name editions remain
     const song=index.songs.get(index.sources.get(fact.sourceId).target.songId)
     assert.equal(song.version.kind,'remix',fact.title)
   }
-  const live=library.songs.filter(s=>s.version.kind==='live')
-  assert.equal(live.length,2)
-  for(const song of live)assert.match(song.title,/Studio Live Session/)
-  const vrLive=live.find(s=>s.title.startsWith('VR'))
+  const studioLive=['song-isekai-wear-studio-live','song-vr-studio-live'].map(id=>index.songs.get(id))
+  for(const song of studioLive){
+    assert.equal(song?.version.kind,'live')
+    assert.match(song.title,/Studio Live Session/)
+  }
+  const vrLive=studioLive[1]
+  const dropInVersions=['RQumQQBVCao','a482GgKW95w','iMk1_4qX-O4'].map(videoId=>
+    index.songs.get(library.sources.find(source=>source.platform==='youtube'&&source.platformId===videoId).target.songId))
+  assert.equal(new Set(dropInVersions.map(song=>song.id)).size,3)
+  for(const song of dropInVersions.slice(1))assert.equal(song.version.kind,'live')
   assert(!titled('VR').some(s=>s.id===vrLive.id))
   assert.notEqual(index.sources.get('yt-verse').target.songId,index.sources.get('sp-kmnculture-verse').target.songId)
 })
