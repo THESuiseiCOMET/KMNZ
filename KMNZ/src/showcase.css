@@ -99,11 +99,13 @@ transform-origin: center; }
   max-width: none;
   max-height: calc(100dvh - 24px);
   border: 0;
+  outline: none;
   padding: 0;
   overflow: visible;
   background: transparent;
   color: #f8f4eb;
 }
+.showcase-member-gallery:focus, .showcase-member-gallery:focus-visible { outline: none; }
 .showcase-member-gallery::backdrop { background: rgb(12 10 13 / .8); }
 .showcase-gallery-deck {
   box-sizing: border-box;
@@ -232,9 +234,12 @@ transform-origin: center; }
     display: block;
     width: calc(100% + 64px);
     height: var(--showcase-marquee-height);
+    padding-block: 1.5px;
+    box-sizing: content-box;
     overflow: hidden;
-    transform: translate(-50%, -50%) rotate(var(--showcase-cut-angle));
-    background: #111;
+    transform: translate(-50%, -50%) rotate(var(--showcase-cut-angle)) translateZ(0);
+    outline: 1px solid transparent;
+    background: linear-gradient(to bottom, transparent 0, #111 1.5px, #111 calc(100% - 1.5px), transparent 100%);
     pointer-events: none;
   }
   .showcase-mobile-marquee-track {
@@ -428,9 +433,10 @@ transform-origin: center; }
 }
 .showcase-comics-back {
   position: absolute;
-  top: 100%;
+  bottom: max(22px, calc(env(safe-area-inset-bottom) + 18px));
   left: 50%;
-  translate: -50% 0;
+  z-index: 2;
+  translate: -50% 14px;
   display: grid;
   place-items: center;
   width: max-content;
@@ -440,8 +446,13 @@ transform-origin: center; }
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 220ms ease, translate 220ms cubic-bezier(.22, 1, .36, 1);
 }
-.showcase-comics-back:is([data-near], :focus-visible) { opacity: 1; pointer-events: auto; }
+.showcase-comics-back:is([data-visible], [data-near], :focus-visible) {
+  opacity: 1;
+  translate: -50% 0;
+  pointer-events: auto;
+}
 .showcase-comics-tabs {
   display: flex;
   width: 100%;
@@ -542,6 +553,6 @@ transform-origin: center; }
   line-height: 1.5;
 }
 .showcase-comic-zoom { transition: none; }
-  .showcase-comics-label { transition: none; }
+  .showcase-comics-label, .showcase-comics-back { transition: none; }
   :is(.showcase-comics-trigger, .showcase-comics-back):is(:hover, :active) .showcase-comics-label { transform: rotate(3deg); }
 }
