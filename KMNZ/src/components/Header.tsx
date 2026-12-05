@@ -43,7 +43,6 @@ export default function Header({
                                  canOpenMV = true,
                                  concealed = false
                                }: HeaderProps) {
-  const [open, setOpen] = useState(false)
   const [chalkMark, setChalkMark] = useState(0)
   const chalkFilterId = useId()
   const themeRequest = useRef(0)
@@ -53,7 +52,6 @@ export default function Header({
   function navigate(next: Section) {
     if (next === page) setChalkMark(mark => mark + 1)
     onNavigate(next)
-    setOpen(false)
   }
 
   // 从主题按钮的位置向外扩散切换主题
@@ -122,7 +120,7 @@ export default function Header({
               ref={showcaseButtonRef}
               className="site-title site-logo-button"
               type="button"
-              onClick={() => { setOpen(false); if (onShowcase) onShowcase(); else navigate('music') }}
+              onClick={onShowcase ?? (() => navigate('music'))}
               aria-label={onShowcase ? '打开 KMNZ 展示' : '返回 PLAYLIST'}
           >
             <img
@@ -133,23 +131,7 @@ export default function Header({
             />
           </button>
 
-          <button
-              className="nav-toggle"
-              type="button"
-              aria-controls="site-nav"
-              aria-expanded={open}
-              aria-label={open ? '关闭导航' : '打开导航'}
-              onClick={() => setOpen(!open)}
-          >
-            ☰
-          </button>
-
-          <nav
-              id="site-nav"
-              className="site-nav"
-              aria-label="主导航"
-              data-visible={open}
-          >
+          <nav id="site-nav" className="site-nav" aria-label="主导航">
             <div className="navigation-links">
               <div className="navigation-labels">
             {navigation.filter(item => historyPageEnabled || item.page !== 'history').map((item) => (
