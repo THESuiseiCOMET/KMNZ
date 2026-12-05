@@ -932,7 +932,21 @@ html[data-music-transition^="category"]::view-transition-group(music-filter-empt
 .music-card-album-button { display: block; max-width: 100%; margin: -10px 0 18px; padding: 0; min-height: 0; border: 0; border-radius: 0; background: transparent; color: var(--muted); font: inherit; font-size: .78rem; line-height: 1.5; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .music-card-album-button:hover { background: transparent; color: var(--text); text-decoration: underline; }
 .music-card-album-button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.music-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.music-grid { --music-columns: 3; display: grid; grid-template-columns: repeat(var(--music-columns), minmax(0, 1fr)); gap: 16px; }
+.music-browse-list:has(> .music-grid[data-windowed]) { container-type: inline-size; }
+.music-grid[data-windowed] {
+  overflow-anchor: none;
+  --music-row-height: calc((100cqw - (var(--music-columns) - 1) * 16px) * .5625 / var(--music-columns) + 5.5rem);
+  grid-auto-rows: var(--music-row-height);
+  padding-block: calc(var(--music-rows-before) * (var(--music-row-height) + 16px))
+    calc(var(--music-rows-after) * (var(--music-row-height) + 16px));
+}
+.music-grid[data-windowed] .music-card-title h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .music-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .music-card.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
 .music-art { position: relative; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: 0; aspect-ratio: 16 / 9; overflow: hidden; background: #151a23; color: #fff; cursor: pointer; }
@@ -1160,11 +1174,11 @@ html[data-theme="dark"] .music-cover-play {
   .music-play:hover { transform: none; }
 }
 @media (max-width: 920px) {
-  .music-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .music-grid { --music-columns: 2; }
 }
 @media (max-width: 600px) {
   .music-library { padding-top: 26px; }
-  .music-grid { grid-template-columns: 1fr; }
+  .music-grid { --music-columns: 1; }
   .music-player-panel { left: 12px; right: 12px; bottom: 12px; width: calc(100vw - 24px); }
   .youtube-frame { min-height: 200px; }
   .app.with-music-player { padding-bottom: 0px; }

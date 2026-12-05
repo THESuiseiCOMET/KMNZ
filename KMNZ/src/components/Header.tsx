@@ -1,7 +1,8 @@
-import { useId, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import type { MouseEvent, ReactNode, Ref } from 'react'
 import { flushSync } from 'react-dom'
 import IdlePlayerControls from './IdlePlayerControls'
+import NavChalkRing from './NavChalkRing'
 import { historyPageEnabled } from '../lib/siteRoute'
 import type { Section } from '../types'
 import logoBlack from '../assets/images/KMNZLOGOB.webp'
@@ -44,7 +45,6 @@ export default function Header({
                                  concealed = false
                                }: HeaderProps) {
   const [chalkMark, setChalkMark] = useState(0)
-  const chalkFilterId = useId()
   const themeRequest = useRef(0)
 
   const activePage = page === 'home' ? 'music' : page
@@ -146,21 +146,7 @@ export default function Header({
                     aria-current={activePage === item.page ? 'page' : undefined}
                     onClick={() => navigate(item.page)}
                 >
-                  {activePage === item.page && <span key={item.page + '-' + chalkMark} className="nav-chalk-ring" aria-hidden="true">
-                    <svg viewBox="0 0 100 44" preserveAspectRatio="none" focusable="false">
-                      <defs>
-                        <filter id={chalkFilterId} x="-10%" y="-30%" width="120%" height="160%">
-                          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="17" result="chalk-noise" />
-                          <feColorMatrix in="chalk-noise" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 .25" result="chalk-grain" />
-                          <feComposite in="SourceGraphic" in2="chalk-grain" operator="in" />
-                        </filter>
-                      </defs>
-                      <g filter={`url(#${chalkFilterId})`}>
-                        <path className="nav-chalk-stroke" pathLength="1" d="M88 10C77 3 57 2 39 5C17 6 3 14 5 24C6 36 27 41 52 39C78 39 96 31 95 21C95 16 92 12.5 88 10Z" />
-                        <path className="nav-chalk-stroke nav-chalk-echo" pathLength="1" d="M89 12C76 5 57 5 37 7C15 9 6 16 8 25C12 35 34 39 58 36C79 35 92 29 93 23C94 19 92 14 89 12Z" />
-                      </g>
-                    </svg>
-                  </span>}
+                  {activePage === item.page && <NavChalkRing key={item.page + '-' + chalkMark} />}
                   <span className="nav-street-label" data-label={item.label} aria-hidden="true">{item.label}</span>
                 </button>
             ))}

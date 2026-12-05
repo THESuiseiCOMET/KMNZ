@@ -78,6 +78,35 @@ test('route navigation preserves /KMNZ/, history restores pages and scroll, and 
   } finally {h.cleanup()}
 })
 
+test('comic URLs preserve the console page and support one history entry per reader visit',()=>{
+  const defaultComic=parse('#/comics',releases)
+  assert.equal(defaultComic.comicId,'our-days')
+  assert.equal(hash(defaultComic),'#/comics/our-days')
+  const direct=harness('#/comics/area111')
+  try {
+    const view=direct.render();direct.flush()
+    assert.equal(view.route.comicId,'area111')
+    view.closeComics()
+    assert.equal(direct.win.location.hash,'#/music/youtube')
+    assert.equal(direct.entries.length,1)
+  } finally { direct.cleanup() }
+  const h=harness('#/music/spotify?q=KMNZ',()=>assert.fail('comic switches must skip the console transition'))
+  try {
+    let view=h.render();h.flush();h.win.scrollY=240
+    view.openComic('our-days');view=h.render()
+    assert.equal(h.win.location.hash,'#/comics/our-days?from=%23%2Fmusic%2Fspotify%3Fq%3DKMNZ')
+    assert.deepEqual(parse(h.win.location.hash,releases),view.route)
+    view.openComic('rebirthday');view=h.render()
+    assert.equal(h.entries.length,2)
+    assert.equal(view.route.comicId,'rebirthday')
+    assert.equal(h.win.scrollY,240)
+    view.closeComics();view=h.render()
+    assert.equal(h.win.location.hash,'#/music/spotify?q=KMNZ')
+    assert.equal(view.route.comicId,undefined)
+    assert.equal(h.win.scrollY,240)
+  } finally { h.cleanup() }
+})
+
 test('release back uses browser history when available and supports directly opened detail URLs',()=>{
   const h=harness('#/music/spotify?category=ep')
   try {

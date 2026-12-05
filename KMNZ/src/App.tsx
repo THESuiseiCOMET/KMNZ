@@ -43,9 +43,9 @@ function getInitialTheme(): 'light' | 'dark' {
 }
 export default function App() {
   const transitionPage = usePageTransition()
-  const { route, navigate, changeMusic, backFromRelease } = useSiteRoute(routedReleases, transitionPage)
+  const { route, navigate, changeMusic, backFromRelease, openComic, closeComics } = useSiteRoute(routedReleases, transitionPage)
   const page: Page = route.page === 'home' || route.page === 'members' || (!historyPageEnabled && route.page === 'history') ? 'music' : route.page
-  const showcase = useShowcase(route.page)
+  const showcase = useShowcase(route.page, Boolean(route.comicId))
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme)
   const visualizer = useAudioVisualizer()
   const [navigationHidden, setNavigationHidden] = useState(false)
@@ -103,10 +103,10 @@ export default function App() {
   }, [navigationHidden])
 
   useEffect(() => {
-    if (route.page === 'home' || (!historyPageEnabled && route.page === 'history') || (!showcase.enabled && route.page === 'members')) {
+    if (!route.comicId && (route.page === 'home' || (!historyPageEnabled && route.page === 'history') || (!showcase.enabled && route.page === 'members'))) {
       changeMusic(route.music, true)
     }
-  }, [route.page, route.music, showcase.enabled, changeMusic])
+  }, [route.page, route.music, route.comicId, showcase.enabled, changeMusic])
 
   useEffect(() => { if (route.page !== 'music') setLocateRequest(null) }, [route.page])
   const changePlaylistRoute = useCallback((next: MusicRoute, replace = false) => {
@@ -146,13 +146,14 @@ export default function App() {
 
   return (
     <>
-    {showcase.enabled && <Showcase phase={showcase.phase} onEnter={showcase.enter} enterRef={showcase.enterButton} mediaActive={Boolean(currentMusic)} />}
+    {showcase.blocked && <Showcase phase={showcase.phase} onEnter={showcase.enter} enterRef={showcase.enterButton} mediaActive={Boolean(currentMusic)}
+      comicId={route.comicId} onComicSelect={openComic} onComicsClose={closeComics} />}
     <div className={'app has-player-controls' + (currentMusic ? ' with-music-player' : '') + (currentMusic ? ' has-playback-backdrop' : '') + (cinemaActive ? ' is-cinema-session' : '') + (navigationHidden ? ' is-navigation-hidden' : '') + (page === 'mv' ? ' is-mv-view' : '')} data-player-platform={currentMusic?.platform} data-showcase-phase={showcase.phase} style={showcase.phase === 'showcase' ? { opacity: 0 } : undefined} inert={showcase.blocked} aria-hidden={showcase.blocked || undefined}>
       <PageScrollbar />
       <PlaybackBackdrop entry={currentMusic} />
       {currentMusic && <div className="playback-content-glass" data-visible={page !== 'mv'} aria-hidden="true" />}
       <a hidden={page === 'mv'} className="skip-link sr-only" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>跳过到主要内容</a>
-      <Header playerActive={Boolean(currentMusic)} onShowcase={showcase.enabled ? showcase.show : undefined} showcaseButtonRef={showcase.returnButton} page={section} theme={theme} concealed={navigationHidden} onHideNavigation={() => toggleNavigation(true)} onNavigate={navigateSection} canOpenMV={canOpenMV} onToggleTheme={() => { setThemePeek(null); setTheme(theme === 'dark' ? 'light' : 'dark') }} onThemeSettled={showThemePeek} playbackControls={playbackControls} />
+      <Header playerActive={Boolean(currentMusic)} onShowcase={showcase.showOnDemand} showcaseButtonRef={showcase.returnButton} page={section} theme={theme} concealed={navigationHidden} onHideNavigation={() => toggleNavigation(true)} onNavigate={navigateSection} canOpenMV={canOpenMV} onToggleTheme={() => { setThemePeek(null); setTheme(theme === 'dark' ? 'light' : 'dark') }} onThemeSettled={showThemePeek} playbackControls={playbackControls} />
       {navigationHidden && <button ref={restoreNavigation} type="button" className={'navigation-toggle show-navigation' + (navigationControl.near ? ' is-near' : '')} style={navigationControl.position} aria-label="显示顶部导航栏" onClick={() => toggleNavigation(false)}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>}

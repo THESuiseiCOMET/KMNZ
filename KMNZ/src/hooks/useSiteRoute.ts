@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { parseSiteRoute, siteRouteHash, readMusicMemory, saveMusicMemory } from '../lib/siteRoute'
+import { parseSiteRoute, siteRouteHash, consoleRouteHash, readMusicMemory, saveMusicMemory } from '../lib/siteRoute'
 import type { MusicRoute, SiteRoute } from '../lib/siteRoute'
 import type { Page } from '../types'
 import { setPageScrollClip } from '../lib/pageScrollbar'
@@ -9,7 +9,9 @@ const scrollKey = 'kmnzRouteScroll'
 function scrollPage(top: number) {
   window.scrollTo(0, top)
   // The restored scroll and its clip must both be ready before snapshot capture.
-  setPageScrollClip(document.getElementById('main-content'), window.scrollY)
+  const main = document.getElementById('main-content')
+  setPageScrollClip(main, window.scrollY)
+  main?.querySelector?.('.music-grid[data-windowed]')?.dispatchEvent(new Event('route-scroll-restored'))
 }
 
 function releasePanelChange(from: SiteRoute, to: SiteRoute): boolean {
@@ -18,6 +20,10 @@ function releasePanelChange(from: SiteRoute, to: SiteRoute): boolean {
     && from.music.releaseSourceId !== to.music.releaseSourceId
     && siteRouteHash({ ...from, music: { ...from.music, releaseSourceId: null } }) === siteRouteHash({ ...to, music: { ...to.music, releaseSourceId: null } })
 }
+function comicOnlyChange(from: SiteRoute, to: SiteRoute): boolean {
+  return Boolean(from.comicId || to.comicId) && consoleRouteHash(from) === consoleRouteHash(to)
+}
+
 function storedScroll(hash: string): number {
   try { const map = JSON.parse(sessionStorage.getItem(scrollKey) ?? '{}'); const value = map[hash]; return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : 0 } catch { return 0 }
 }
@@ -56,18 +62,21 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
     if (!pending || pending.hash !== siteRouteHash(route)) return
     pendingScroll.current = null
     window.cancelAnimationFrame(frame.current)
-    if (pending.restore) restoreScroll(pending.hash)
+    if (pending.restore) restoreScroll(consoleRouteHash(route))
     else scrollPage(0)
   }, [route, restoreScroll])
   const go = useCallback((next: SiteRoute, replace = false, restore = false) => {
     const before = siteRouteHash(latest.current), hash = siteRouteHash(next)
     if (hash === before) {
-      if (!replace) transition?.(latest.current.page, next.page, () => {}, { from: latest.current.music, to: next.music })
+      if (!replace && !next.comicId) transition?.(latest.current.page, next.page, () => {}, { from: latest.current.music, to: next.music })
       return
     }
-    saveScroll(before)
-    if (latest.current.page === 'music') saveMusicMemory(latest.current.music)
-    const keepScroll = releasePanelChange(latest.current, next)
+    const comicOnly = comicOnlyChange(latest.current, next)
+    if (!comicOnly) {
+      saveScroll(consoleRouteHash(latest.current))
+      if (latest.current.page === 'music') saveMusicMemory(latest.current.music)
+    }
+    const keepScroll = comicOnly || releasePanelChange(latest.current, next)
     if (keepScroll) window.cancelAnimationFrame(frame.current)
     const update = () => {
       const url = window.location.pathname + window.location.search + hash
@@ -79,7 +88,7 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
     }
     // Resolving the landing alias happens behind SHOWCASE, before any user navigation.
     const landingRedirect = replace && next.page === 'music' && (latest.current.page === 'home' || latest.current.page === 'members')
-    if (transition && !landingRedirect) transition(latest.current.page, next.page, update, { from: latest.current.music, to: next.music })
+    if (transition && !landingRedirect && !comicOnly) transition(latest.current.page, next.page, update, { from: latest.current.music, to: next.music })
     else update()
   }, [transition])
 
@@ -88,7 +97,7 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
     window.history.scrollRestoration = 'manual'
     const initial = siteRouteHash(latest.current)
     window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + initial)
-    scrollToRoute(initial)
+    scrollToRoute(consoleRouteHash(latest.current))
     function changed() {
       const next = parseSiteRoute(window.location.hash, releaseIds)
       const hash = siteRouteHash(next), before = siteRouteHash(latest.current)
@@ -96,10 +105,13 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
         if (next.page === 'mv' && hash !== window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + hash)
         return
       }
-      saveScroll(before)
-      if (latest.current.page === 'music') saveMusicMemory(latest.current.music)
-      if (next.page !== 'music') next.music = latest.current.music
-      const keepScroll = releasePanelChange(latest.current, next)
+      if (next.page !== 'music' && !next.comicId) next.music = latest.current.music
+      const comicOnly = comicOnlyChange(latest.current, next)
+      if (!comicOnly) {
+        saveScroll(consoleRouteHash(latest.current))
+        if (latest.current.page === 'music') saveMusicMemory(latest.current.music)
+      }
+      const keepScroll = comicOnly || releasePanelChange(latest.current, next)
       if (keepScroll) window.cancelAnimationFrame(frame.current)
       const update = () => {
         latest.current = next
@@ -107,10 +119,10 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
         setRoute(next)
         if (hash !== window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + hash)
       }
-      if (transition) transition(latest.current.page, next.page, update, { from: latest.current.music, to: next.music })
+      if (transition && !comicOnly) transition(latest.current.page, next.page, update, { from: latest.current.music, to: next.music })
       else update()
     }
-    function remember() { saveScroll(siteRouteHash(latest.current)); if (latest.current.page === 'music') saveMusicMemory(latest.current.music) }
+    function remember() { saveScroll(consoleRouteHash(latest.current)); if (latest.current.page === 'music') saveMusicMemory(latest.current.music) }
     window.addEventListener('hashchange', changed)
     window.addEventListener('popstate', changed)
     window.addEventListener('pagehide', remember)
@@ -137,5 +149,16 @@ export function useSiteRoute(releaseIds: ReadonlySet<string>, transition?: (from
     if (window.history.state?.kmnzFrom === siteRouteHash(listing)) window.history.back()
     else go(listing, true)
   }, [go])
-  return { route, navigate, changeMusic, backFromRelease }
+  const openComic = useCallback((comicId: string) => {
+    const current = latest.current
+    go({ ...current, comicId }, Boolean(current.comicId))
+  }, [go])
+  const closeComics = useCallback(() => {
+    const current = latest.current
+    if (!current.comicId) return
+    const parent = { ...current, comicId: undefined }
+    if (window.history.state?.kmnzFrom === siteRouteHash(parent)) window.history.back()
+    else go(parent, true)
+  }, [go])
+  return { route, navigate, changeMusic, backFromRelease, openComic, closeComics }
 }

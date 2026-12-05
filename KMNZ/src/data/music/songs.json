@@ -5602,5 +5602,32 @@
     "version": {
       "kind": "unspecified"
     }
+  },
+  {
+    "id": "song-here-we-go-here-we-go",
+    "title": "Here we go!!!",
+    "artist": "KMNZ",
+    "version": {
+      "kind": "unspecified",
+      "label": "Here we go!!!"
+    }
+  },
+  {
+    "id": "song-here-we-go-offbeat",
+    "title": "Offbeat",
+    "artist": "KMNZ",
+    "version": {
+      "kind": "unspecified",
+      "label": "Here we go!!!"
+    }
+  },
+  {
+    "id": "song-here-we-go-lockdown",
+    "title": "LOCKDOWN",
+    "artist": "KMNZ",
+    "version": {
+      "kind": "unspecified",
+      "label": "Here we go!!!"
+    }
   }
 ]

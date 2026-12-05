@@ -172,6 +172,7 @@ test('rendered filters omit All; Bilibili renders only for bound safe URLs and a
   try {
     const { default: Music } = await server.ssrLoadModule('/src/pages/Music.tsx')
     const { musicCatalog } = await server.ssrLoadModule('/src/data/music.ts')
+    const { sortMusicByDate } = await server.ssrLoadModule('/src/data/musicMetadata.ts')
     originalBindings = musicCatalog.map(entry => [entry, entry.bilibiliUrl])
     for (const [entry] of originalBindings) delete entry.bilibiliUrl
     const render = music => renderToStaticMarkup(createElement(Music, { route: music, selectedId: null, onSelect: () => {} }))
@@ -184,17 +185,20 @@ test('rendered filters omit All; Bilibili renders only for bound safe URLs and a
     for (const category of ['original', 'cover']) {
       const html = render({ ...base(), youtubeCategory: category })
       assert(!html.includes('特别收录'))
-      if(category === 'cover') assert((html.match(/<article\b/g)??[]).length === createMusicViews(library).youtubeCards('', 'cover').length)
+      if (category === 'cover') {
+        assert(html.includes('data-windowed="true"'))
+        assert((html.match(/<article\b/g) ?? []).length < createMusicViews(library).youtubeCards('', 'cover').length)
+      }
       for (const label of category === 'original' ? ['LITA &amp; LIZ', 'LITA &amp; TINA &amp; NERO'] : ['LITA', 'LIZ', 'TINA', 'NERO']) assert(html.includes(label))
     }
-    const entry = musicCatalog.find(entry => entry.platform === 'youtube')
+    const entry = sortMusicByDate(musicCatalog.filter(entry => entry.platform === 'youtube'))[0]
     try {
       entry.bilibiliUrl = 'https://www.bilibili.com/video/av170001'
       const html = render(base())
       const link = html.match(/<a[^>]*class="music-external music-bilibili-link"[^>]*>/)?.[0]
       assert(link); assert(link.includes('target="_blank"')); assert(link.includes('rel="noopener noreferrer"'))
       assert(link.includes('在 Bilibili 查看转载视频'))
-      assert.equal((html.match(/class="music-card music-card-youtube/g) ?? []).length, createMusicViews(library).youtubeCards('').length)
+      assert.equal(html.split('data-music-source="' + entry.id + '"').length, 2)
       entry.bilibiliUrl = 'javascript:alert(1)'
       assert(!render(base()).includes('music-bilibili-link'))
     } finally { delete entry.bilibiliUrl }

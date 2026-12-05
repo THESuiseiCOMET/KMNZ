@@ -49,21 +49,31 @@ test('static card data is reused across visits without mixing objects with diffe
 
 const require = createRequire(import.meta.url)
 const source = await readFile(new URL('../src/pages/Music.tsx', import.meta.url), 'utf8')
+const windowSource = await readFile(new URL('../src/hooks/useMusicGridWindow.ts', import.meta.url), 'utf8')
+const windowCode = ts.transpileModule(windowSource, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
+function loadGridWindow(react) {
+  const module = { exports: {} }
+  new Function('require', 'module', 'exports', windowCode)(() => react, module, module.exports)
+  return module.exports
+}
 const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true } }).outputText
 function harness() {
   let cursor = 0, metadataReads = 0, youtubeReads = 0, spotifyReads = 0
   const slots = []
   const react = {
-    useState(value) { const i = cursor++; slots[i] ??= { value }; return [slots[i].value, next => { slots[i].value = next }] },
+    useState(value) { const i = cursor++; slots[i] ??= { value: typeof value === 'function' ? value() : value }; return [slots[i].value, next => { slots[i].value = next }] },
     useRef(value) { const i = cursor++; return slots[i] ??= { current: value } },
     useEffect() {},
+    useLayoutEffect() {},
+    useCallback(fn) { return fn },
     useMemo(fn, deps) { const i = cursor++; if (!slots[i] || deps.some((value, index) => !Object.is(value, slots[i].deps[index]))) slots[i] = { deps, value: fn() }; return slots[i].value },
   }
   const module = { exports: {} }
   const viewFactory = { createMusicViews(...args) { const views = viewModel.createMusicViews(...args); return { ...views, youtubeCards(...args) { youtubeReads++; return views.youtubeCards(...args) }, spotifyCards(...args) { spotifyReads++; return views.spotifyCards(...args) } } } }
   const imports = { react, '../data/music': { musicCatalog: catalog }, '../data/musicLibrary': { musicLibrary: library }, '../lib/musicViews': viewFactory, '../lib/playbackQueue': queue,
     '../lib/siteRoute': routes, '../lib/musicCardTransition': contentTransition, '../lib/musicLibrary': model, '../data/musicMetadata': { ...data, getMusicMetadata(entry) { metadataReads++; return data.getMusicMetadata(entry) } },
-    '../hooks/useNavigationIndicator': { useNavigationIndicator: () => ({ linksRef: { current: null }, indicator: null }) } }
+    '../hooks/useNavigationIndicator': { useNavigationIndicator: () => ({ linksRef: { current: null }, indicator: null }) },
+    '../hooks/useMusicGridWindow': loadGridWindow(react) }
   new Function('require', 'module', 'exports', compiled)(name => imports[name] ?? (name.endsWith('.svg') ? 'icon.svg' : name.includes('/components/') ? () => null : require(name)), module, module.exports)
   return { render(props) { cursor = 0; return module.exports.default(props) }, counts: () => ({ metadataReads, youtubeReads, spotifyReads }) }
 }
@@ -78,6 +88,8 @@ test('indicator-only rerenders reuse all card nodes while search, selected state
   const h = harness(), selected = []
   const props = { route: { ...routes.defaultMusicRoute }, selectedId: null, onSelect: selection => selected.push(selection) }
   const first = grid(h.render(props)).props.children
+  const all = viewModel.createMusicViews(library, catalog).youtubeCards('')
+  assert(first.length <= 27 && first.length < all.length)
   const before = h.counts()
   const second = grid(h.render(props)).props.children
   assert.equal(first, second)
@@ -85,6 +97,7 @@ test('indicator-only rerenders reuse all card nodes while search, selected state
   const video = first[0]
   video.props.children[0].props.children[1].props.onClick()
   assert.equal(selected[0].items[selected[0].index].sourceId, video.key)
+  assert.equal(selected[0].items.length, all.length)
   const changed = grid(h.render({ ...props, selectedId: video.key })).props.children
   assert.notEqual(changed, first)
   assert(changed[0].props.className.includes(' selected'))
@@ -93,6 +106,13 @@ test('indicator-only rerenders reuse all card nodes while search, selected state
   searched[0].props.children[0].props.children[1].props.onClick()
   assert.equal(selected.at(-1).origin.kind, 'search')
   assert.equal(selected.at(-1).items.length, 1)
+})
+
+test('the row window covers top, deep scroll, and the final partial row', () => {
+  const { musicGridRows } = loadGridWindow({})
+  assert.deepEqual(musicGridRows(611, 3, 300, 200, 800), { columns: 3, firstRow: 0, endRow: 5 })
+  assert.deepEqual(musicGridRows(611, 3, 300, -30_020, 800), { columns: 3, firstRow: 97, endRow: 106 })
+  assert.deepEqual(musicGridRows(611, 3, 300, -60_400, 800), { columns: 3, firstRow: 198, endRow: 204 })
 })
 
 test('inactive platforms do not build or sort hidden lists', () => {

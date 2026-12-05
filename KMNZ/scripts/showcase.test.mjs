@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
+import {readFile,readdir} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import ts from 'typescript'
 import {loadTypeScript} from './load-typescript.mjs'
@@ -34,10 +34,11 @@ function harness({page='home',saved=null,reduced=false,mobile=false,unavailable=
     useCallback(fn,deps){const i=cursor++;if(!slots[i]||deps.some((v,j)=>!Object.is(v,slots[i].deps[j])))slots[i]={fn,deps};return slots[i].fn},
     useEffect(fn,deps){const i=cursor++,old=slots[i];if(!old||deps.some((v,j)=>!Object.is(v,old.deps[j])))pending.push(()=>{old?.cleanup?.();slots[i]={deps,effect:fn,cleanup:fn()}})}
   }
+  react.useLayoutEffect=react.useEffect
   const module={exports:{}}
   new Function('require','module','exports','window','document','HTMLElement',compile(hookSource))(name=>name==='react'?react:rules,module,module.exports,win,doc,Element)
   return {
-    render(nextPage=page){cursor=0;const value=module.exports.useShowcase(nextPage);value.enterButton.current=enter;value.returnButton.current=back;pending.splice(0).forEach(fn=>fn());return value},
+    render(nextPage=page, readingComic=false){cursor=0;const value=module.exports.useShowcase(nextPage,readingComic);value.enterButton.current=enter;value.returnButton.current=back;pending.splice(0).forEach(fn=>fn());return value},
     expire(){const jobs=[...timers.values()];timers.clear();jobs.forEach(job=>job.fn())},
     reduce(){media.matches=true;[...listeners].forEach(fn=>fn())},
     resizePhone(matches){phone.matches=matches;[...mobileListeners].forEach(fn=>fn())},
@@ -73,6 +74,23 @@ test('phone visits bypass SHOWCASE and never schedule a spray transition',()=>{
     assert.equal(h.timers.size,0)
     h.unmount();assert.equal(h.mobileListeners.size,0)
   }
+})
+
+test('the phone logo can open SHOWCASE on demand and ENTER returns without spray',()=>{
+  const h=harness({page:'music',mobile:true})
+  h.render().showOnDemand()
+  let view=h.render()
+  assert.equal(view.enabled,false)
+  assert.equal(view.phase,'showcase')
+  assert.equal(view.blocked,true)
+  assert.equal(h.doc.activeElement,h.enter)
+  view.enter()
+  view=h.render()
+  assert.equal(view.phase,'console')
+  assert.equal(view.blocked,false)
+  assert.equal(h.doc.activeElement,h.back)
+  assert.equal(h.timers.size,0)
+  h.unmount()
 })
 
 test('resizing to a phone cancels an active transition and resizing back keeps the console open',()=>{
@@ -144,13 +162,14 @@ async function loadShowcase() {
     '../lib/showcase': rules,
     '../data/showcaseMemberArt': artModule.exports,
     './ShowcaseMusic': stub,
+    './ShowcaseComicsReader': stub,
     './ShowcaseMemberGallery': { ...stub, stickerPeelDuration: 180 },
   }
   new Function('require', 'module', 'exports', compile(source, true))(name => dependencies[name] ?? name, module, module.exports)
   return module.exports
 }
 
-test('showcase DOM uses supplied art, no extra player, and only interactive stickers with a gallery',async()=>{
+test('showcase DOM uses supplied art, interactive stickers and an independent comics trigger',async()=>{
   const { default: Showcase } = await loadShowcase()
   const render = phase => renderToStaticMarkup(createElement(Showcase, { phase, onEnter() {}, enterRef: { current: null } }))
   assert.equal(render('console'), '')
@@ -168,9 +187,84 @@ test('showcase DOM uses supplied art, no extra player, and only interactive stic
   for (const member of ['LIZ', 'NERO', 'TINA']) assert(html.includes('撕开 ' + member + ' 贴纸查看图片'))
   assert.doesNotMatch(html, /<dialog|showcase-person-tag/)
   assert.equal((html.match(/aria-haspopup="dialog"/g) ?? []).length, 5)
+  assert.match(html, /<svg class="showcase-bottom"[^>]*aria-hidden="true"/)
+  assert.match(html, /<clipPath id="showcase-bottom-hit" clipPathUnits="objectBoundingBox">/)
+  assert.match(html, /<button type="button" class="showcase-comics-trigger" aria-label="打开漫画"><span class="showcase-comics-label">COMICS<img[^>]*arrow-up-right/)
   const busy = render('entering')
-  assert.match(busy,/inert=""/);assert.match(busy,/disabled=""/)
+  assert.match(busy,/inert=""/)
+  assert.match(busy, /class="showcase-comics-trigger" disabled=""/)
 })
+test('comic reader places the six chapter headings before their numbered original pages', async () => {
+  const url=new URL('../src/components/ShowcaseComicsReader.tsx',import.meta.url)
+  const comics=await loadTypeScript(new URL('../src/data/showcaseComics.ts',import.meta.url))
+  const chalk={exports:{}}
+  const chalkSource=await readFile(new URL('../src/components/NavChalkRing.tsx',import.meta.url),'utf8')
+  new Function('require','module','exports',compile(chalkSource,true))(require,chalk,chalk.exports)
+  const module={exports:{}}
+  new Function('require','module','exports',compile(await readFile(url,'utf8'),true))(
+    name=>name==='../data/showcaseComics'?comics:name==='./NavChalkRing'?chalk.exports:require(name),module,module.exports)
+  const html=renderToStaticMarkup(createElement(module.exports.default,{active:true,comicId:'our-days',onSelect(){},onBack(){}}))
+  assert.match(html,/<section[^>]*class="showcase-comics-page"[^>]*aria-label="KMNZ 漫画"/);assert.doesNotMatch(html,/<dialog/);assert.match(html,/aria-label="返回 SHOWCASE"/)
+  const tabs=[...html.matchAll(/role="tab"[^>]*aria-selected="(true|false)"[^>]*>[\s\S]*?(「[^」]+」)<\/span><\/button>/g)]
+  assert.equal((html.match(/class="nav-chalk-ring"/g) ?? []).length,1)
+  assert.match(html,/aria-selected="true"[^>]*><span class="showcase-comics-tab-label"><span class="nav-chalk-ring"/)
+  assert.equal((html.match(/role="tabpanel"/g) ?? []).length,3)
+  assert.doesNotMatch(html,/src="\.\/comics\/(rebirthday|area111)\//)
+  assert.deepEqual(tabs.map(tab=>[tab[1],tab[2]]),[
+    ['true','「OUR DAYS ON THE KMNSTREET」'],['false','「KMNZREBIRTHDAY」'],['false','「The story to AREA111」'],
+  ])
+  assert.match(html, /class="showcase-comics-arrow"[^>]*><polyline points="4,5 18,13 32,5"/)
+  assert.doesNotMatch(html, /class="showcase-comics-chapter"|上一话|下一话/)
+  const names = Array.from({ length: 63 }, (_, index) => (index + 1) + (index < 42 ? '.png' : '.jpg'))
+  const images = [...html.matchAll(/<img[^>]*src="\.\/comics\/our-days\/([^"]+)"[^>]*loading="(eager|lazy)" decoding="async"/g)]
+  assert.deepEqual(images.map(image => image[1]), names)
+  assert.deepEqual(images.map(image => image[2]), names.map((_,index)=>index===0?'eager':'lazy'))
+  const headings = [...html.matchAll(/<h2 class="showcase-comics-chapter-title">([^<]+)<\/h2><div[^>]*><img[^>]*src="\.\/comics\/our-days\/([^"]+)"/g)]
+  assert.deepEqual(headings.map(heading => heading.slice(1)), [
+    ['第1話「来打个招呼吧」', '1.png'], ['第2話「Ollie」', '8.png'],
+    ['第3話「KMNDay」', '18.png'], ['第4話「狂风呼啸般的Punchline」', '28.png'],
+    ['第5話「赌上AJ1」', '40.png'], ['最終話「预感」', '54.jpg'],
+  ])
+  const assets = await readdir(new URL('../public/comics/our-days/', import.meta.url))
+  assert.deepEqual(assets.sort(), [...names].sort())
+  for (const value of ['研そうげん', 'HBK', 'moon3779', 'https://www.bilibili.com/opus/849374424708677634']) assert(html.includes(value))
+  assert.doesNotMatch(html, /<dt>校对<\/dt>/)
+
+  const rebirthday = comics.showcaseComics.find(comic => comic.id === 'rebirthday')
+  const rebirthdayNames = Array.from({ length: 49 }, (_, index) => (index + 1) + '.png')
+  assert.deepEqual(rebirthday.chapters.flatMap(chapter => chapter.pages.map(page => page.src.split('/').at(-1))), rebirthdayNames)
+  assert.deepEqual((await readdir(new URL('../public/comics/rebirthday/', import.meta.url))).sort(), rebirthdayNames.sort())
+  assert.deepEqual([rebirthday.credits.translation, rebirthday.credits.proofreading, rebirthday.credits.lettering], ['不爱看山茶花', 'simizu1', '烧了个丙'])
+})
+
+test('AREA111 references all 19 numbered originals and the supplied credits', async () => {
+  const {showcaseComics} = await loadTypeScript(new URL('../src/data/showcaseComics.ts', import.meta.url))
+  const comic = showcaseComics.find(entry => entry.id === 'area111')
+  const pages = comic.chapters.flatMap(chapter => chapter.pages)
+  const names = Array.from({length: 19}, (_, index) => (index + 1) + (index === 4 ? '.png' : '.jpg'))
+  assert.deepEqual(pages.map(page => page.src.split('/').at(-1)), names)
+  assert.deepEqual((await readdir(new URL('../public/comics/area111/', import.meta.url))).sort(), [...names].sort())
+  assert.deepEqual(pages.filter(page => page.src.endsWith('/5.png')).map(page => [page.width, page.height]), [[2402, 4096]])
+  assert.equal(comic.credits.artist.name, '研そうげん')
+  assert.equal(comic.credits.translation, '红叶天妇罗、六十夜咲夜、多樣体')
+  assert.equal(comic.credits.lettering, '零崎玖识、烧了个丙')
+  assert.equal(comic.credits.sourceUrl, 'https://www.bilibili.com/opus/1074807650215002121')
+})
+
+test('comic links explicitly open SHOWCASE on phones that skip the intro', () => {
+  const h=harness({page:'music',mobile:true})
+  try {
+    assert.equal(h.render('music',true).phase,'showcase')
+    h.resizePhone(true)
+    assert.equal(h.render('music',true).phase,'showcase')
+    const view=h.render('music',false)
+    view.enter()
+    assert.equal(h.render('music',false).phase,'console')
+    h.render('music',true)
+    assert.equal(h.render('music',true).phase,'showcase')
+  } finally { h.unmount() }
+})
+
 test('sticker gallery shows the member tag and deals four images without category controls', async () => {
   const source = await readFile(new URL('../src/components/ShowcaseMemberGallery.tsx', import.meta.url), 'utf8')
   const module = { exports: {} }
@@ -200,6 +294,12 @@ test('the right poster and its stickers slide out together before the spray reve
   assert.match(css, /\.showcase\[data-phase="entering"\] \.showcase-new,\s*\.showcase\[data-phase="entering"\] \.showcase-stickers\s*\{\s*animation:\s*showcase-right-out var\(--showcase-exit-time\) both;/)
 })
 
+test('returning artwork waits for the reverse spray before it animates', async () => {
+  const css = await readFile(new URL('../src/showcase.css', import.meta.url), 'utf8')
+  assert.match(css, /\.showcase\[data-phase="returning"\] \.showcase-artwork > \[class\],\s*\.showcase\[data-phase="returning"\] \.showcase-logo-sticker\s*\{\s*animation-delay: var\(--showcase-return-delay\)/)
+  assert.match(css, /\.showcase\[data-phase="showcase"\]\[data-comics-open\] \.showcase-track\s*\{\s*transform: translateY\(-100%\)/)
+})
+
 test('App keeps the console and current player in the same reconciliation position for every phase',async()=>{
   const source=await readFile(new URL('../src/App.tsx',import.meta.url),'utf8'),module={exports:{}}
   let phase='showcase',visualization=null,pending=false,showcaseEnabled=true
@@ -207,7 +307,7 @@ test('App keeps the console and current player in the same reconciliation positi
   const entry={id:'yt-existing',platform:'youtube'},queue={requestId:27,mode:'off'},route={page:'music',music:{}}
   const react={useMemo:fn=>fn(),useState:initial=>[typeof initial==='function'?initial():initial,()=>{}],useRef:value=>({current:value}),useCallback:fn=>fn,useReducer:()=>[queue,()=>{}],useEffect(){}}
   const deps={react,'./lib/siteRoute':siteRules,'./lib/musicLocation':locationRules,
-    './hooks/useShowcase':{useShowcase:()=>({enabled:showcaseEnabled,phase,blocked:phase!=='console',enter(){},show(){},enterButton:{current:null},returnButton:{current:null}})},
+    './hooks/useShowcase':{useShowcase:()=>({enabled:showcaseEnabled,phase,blocked:phase!=='console',enter(){},show(){},showOnDemand(){},enterButton:{current:null},returnButton:{current:null}})},
     './hooks/usePageTransition':{usePageTransition:()=>()=>{}},'./hooks/useSiteRoute':{useSiteRoute:()=>({route,navigate(page){events.push(['navigate',page])}})},
     './hooks/useAudioVisualizer':{useAudioVisualizer:()=>({session:visualization,pending,start(){events.push(['start']);return new Promise(()=>{})},stop(){events.push(['stop'])}})},'./hooks/useNavigationControl':{useNavigationControl:()=>({})},'./hooks/useNavigationMotion':{useNavigationMotion(){}},'./hooks/useGrooveStandby':{useGrooveStandby:()=>false},
     './hooks/usePlaybackPersistence':{usePlaybackPersistence:()=>()=>{}},'./lib/playbackSession':{readPlaybackSession:()=>null},
@@ -237,7 +337,7 @@ test('App keeps the console and current player in the same reconciliation positi
   const mobile=module.exports.default().props.children
   assert.equal(mobile[0],false);assert.equal(mobile[2],false)
   assert.equal(mobile[1].props.inert,false)
-  assert.equal(mobile[1].props.children.find(child=>child?.type==='./components/Header').props.onShowcase,undefined)
+  assert.equal(typeof mobile[1].props.children.find(child=>child?.type==='./components/Header').props.onShowcase,'function')
   showcaseEnabled=true
   const controls=()=>mainView().app.props.children.find(child=>child?.type==='./components/Header').props.playbackControls.props
   route.page='music';controls().onStartVisualization()

@@ -529,6 +529,7 @@ scripts/update-music-metadata.mjs 的校验保留覆盖索引中来源为 youtub
 
 ## 当前版本维护入口
 
+- **漫画阅读器**：`ShowcaseComicsReader.tsx` 为三个作品分别保留已打开的图页、滚动位置和放大状态。`siteRoute.ts` 与 `useSiteRoute.ts` 通过 `#/comics/<id>` 定位作品，切换作品替换本次阅读的历史记录，返回键关闭阅读器。顶部文字单行显示，与导航共用 `NavChalkRing.tsx` 的粉笔圈。
 - **SHOWCASE / SPRAY REVEAL**：人物名字贴条放在图库内。`showcase.ts` 中的 `showcaseStickerMotionEnabled` 和 `showcaseMusicEnabled` 分别控制中间 KMNZ 与人物贴纸的节拍动画和开幕音乐，目前均为 `false`。左侧 LITA 与 LIZ 跟随经典时期海报，右侧 LITA、NERO 与 TINA 跟随新时期海报，左右 LITA 分别打开对应时期的图库。竖屏各自跟随上下海报退场和返回。`ShowcaseMemberGallery.tsx` 负责撕开贴纸后的发牌、收牌和名字贴条，`showcaseMemberArt.ts` 按成员与时期配置设定图、立绘和插画。`showcaseGroove.ts` 保留前景节奏编排，`ShowcaseMusic.tsx` / `showcaseAudio.ts` 保留本地音乐实现。转场以 `showcase.ts` 和 `sprayReveal.ts` 为准：600 ms 海报退场、900–1050 ms 字形淡出、1050 ms 开始导航、1200–2800 ms 斜向喷涂，3000 ms 完成。减少动态效果为 180 ms。
 - **曲库与播放器**：`Music.tsx` 和 `musicViews.ts` 负责 Spotify 卡片及确认曲目。曲数用英文与日期同行，部分收录显示 `listed`。旧 Spotify 筛选链接归入全部。导航栏播放由 `Header.tsx`、`PlayerDock.tsx`、`IdlePlayerControls.tsx` 管理，Spotify 官方卡片为 80 px。
 - **LET’S GROOVE**：使用 `#/let's%20groove`，旧 `#/mv` 自动转入。待机时 `GrooveStandby.tsx` 用原 SVG 显示居中的白色 Logo，扫光周期 4.6 秒。选择曲目或采集收到声音后，`useGrooveStandby.ts` 隐藏 Logo，暂停与切歌不闪回，关闭音源后恢复。

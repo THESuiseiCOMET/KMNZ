@@ -18072,5 +18072,72 @@
         "https://www.youtube.com/watch?v=s-Dzjq9SdwU"
       ]
     }
+  },
+  {
+    "id": "sp-here-we-go",
+    "platform": "spotify",
+    "kind": "album",
+    "platformId": "1uvsZN2GpKnnvJZTC2iYI1",
+    "externalUrl": "https://open.spotify.com/album/1uvsZN2GpKnnvJZTC2iYI1",
+    "target": {
+      "type": "release",
+      "releaseId": "release-here-we-go"
+    },
+    "display": {
+      "subtitle": "Official Single",
+      "year": 2026,
+      "era": "new"
+    }
+  },
+  {
+    "id": "sp-here-we-go-here-we-go",
+    "platform": "spotify",
+    "kind": "track",
+    "platformId": "1U9LLJzuQbeAcOPPOTew56",
+    "externalUrl": "https://open.spotify.com/track/1U9LLJzuQbeAcOPPOTew56",
+    "target": {
+      "type": "song",
+      "songId": "song-here-we-go-here-we-go",
+      "releaseId": "release-here-we-go"
+    },
+    "display": {
+      "subtitle": "Here we go!!!",
+      "year": 2026,
+      "era": "new"
+    }
+  },
+  {
+    "id": "sp-here-we-go-offbeat",
+    "platform": "spotify",
+    "kind": "track",
+    "platformId": "1xbuACe6oXcFEn0tMkNXZr",
+    "externalUrl": "https://open.spotify.com/track/1xbuACe6oXcFEn0tMkNXZr",
+    "target": {
+      "type": "song",
+      "songId": "song-here-we-go-offbeat",
+      "releaseId": "release-here-we-go"
+    },
+    "display": {
+      "subtitle": "Here we go!!!",
+      "year": 2026,
+      "era": "new"
+    }
+  },
+  {
+    "id": "sp-here-we-go-lockdown",
+    "platform": "spotify",
+    "kind": "track",
+    "platformId": "6ih5oAgde3Pj4RdXBk4eQX",
+    "externalUrl": "https://open.spotify.com/track/6ih5oAgde3Pj4RdXBk4eQX",
+    "target": {
+      "type": "song",
+      "songId": "song-here-we-go-lockdown",
+      "releaseId": "release-here-we-go"
+    },
+    "display": {
+      "subtitle": "Here we go!!!",
+      "year": 2026,
+      "era": "new"
+    }
   }
 ]

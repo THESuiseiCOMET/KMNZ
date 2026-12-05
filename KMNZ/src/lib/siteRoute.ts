@@ -1,4 +1,5 @@
 import { normalizeKMNZMember, streamMembers } from './musicLibrary'
+import { showcaseComics } from '../data/showcaseComics'
 import type { Page } from '../types'
 import type { MusicPlatform, YouTubeCategory, OriginalGroup, KMNZMember } from '../types/music'
 import type { SpotifyCategory } from './musicViews'
@@ -9,9 +10,9 @@ export const historyPageEnabled = false
 const groovePath = "let's groove"
 
 export interface MusicRoute { platform: MusicPlatform; category: SpotifyCategory; youtubeCategory: YouTubeCategory; youtubeGroup: OriginalGroup | null; youtubeMember: KMNZMember | null; search: string; releaseSourceId: string | null }
-export interface SiteRoute { page: Page; music: MusicRoute }
+export interface SiteRoute { page: Page; music: MusicRoute; comicId?: string }
 export const defaultMusicRoute: MusicRoute = { platform: 'youtube', category: 'all', youtubeCategory: 'all', youtubeGroup: null, youtubeMember: null, search: '', releaseSourceId: null }
-export function parseSiteRoute(hash: string, releaseIds: ReadonlySet<string>): SiteRoute {
+function parseConsoleRoute(hash: string, releaseIds: ReadonlySet<string>): SiteRoute {
   const result: SiteRoute = { page: 'home', music: { ...defaultMusicRoute } }
   try {
     const [path, query = ''] = hash.replace(/^#\/?/, '').split('?')
@@ -44,7 +45,18 @@ export function parseSiteRoute(hash: string, releaseIds: ReadonlySet<string>): S
   return result
 }
 
-export function siteRouteHash(route: SiteRoute): string {
+const comicsLandingHash = '#/music/youtube'
+
+export function parseSiteRoute(hash: string, releaseIds: ReadonlySet<string>): SiteRoute {
+  const comicPath = /^#\/comics(?:\/([^/?]+))?(?:\?(.*))?$/.exec(hash)
+  if (!comicPath) return parseConsoleRoute(hash, releaseIds)
+  const from = new URLSearchParams(comicPath[2]).get('from') ?? comicsLandingHash
+  const consoleRoute = parseConsoleRoute(from, releaseIds)
+  const comic = showcaseComics.find(item => item.id === comicPath[1]) ?? showcaseComics[0]
+  return { ...consoleRoute, page: consoleRoute.page === 'home' ? 'music' : consoleRoute.page, comicId: comic.id }
+}
+
+export function consoleRouteHash(route: SiteRoute): string {
   if (route.page.startsWith('member-')) return '#/members/' + route.page.slice(7)
   if (route.page === 'mv') return '#/' + encodeURIComponent(groovePath)
   if (route.page !== 'music') return route.page === 'home' ? '#/' : '#/' + route.page
@@ -61,6 +73,14 @@ export function siteRouteHash(route: SiteRoute): string {
   }
   if (music.search) params.set('q', music.search)
   return path + (params.size ? '?' + params.toString() : '')
+}
+
+export function siteRouteHash(route: SiteRoute): string {
+  const from = consoleRouteHash(route)
+  if (!route.comicId) return from
+  const params = new URLSearchParams()
+  if (from !== comicsLandingHash) params.set('from', from)
+  return '#/comics/' + encodeURIComponent(route.comicId) + (params.size ? '?' + params.toString() : '')
 }
 
 export type MusicFilterAction = { type: 'platform'; value: MusicPlatform }

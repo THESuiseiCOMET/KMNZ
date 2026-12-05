@@ -253,17 +253,20 @@ test('real detail rendering and original YouTube cards',async t=>{
     const {default:Home}=await server.ssrLoadModule('/src/pages/Home.tsx')
     await t.test('the eleven trio covers render exact publication timestamps and dates in each member filter',async()=>{
       const facts=JSON.parse(await readFile(new URL('./fixtures/music-trio-published.json',import.meta.url),'utf8'))
+      const {sortMusicByDate}=await server.ssrLoadModule('/src/data/musicMetadata.ts')
+      const views=createMusicViews(currentLibrary)
       for(const youtubeMember of ['LITA','TINA','NERO']){
         const route={platform:'youtube',category:'all',search:'',releaseSourceId:null,youtubeCategory:'cover',youtubeGroup:null,youtubeMember}
-        const html=renderToStaticMarkup(createElement(Music,{selectedId:null,onSelect:()=>{},route}))
-        const cards=[...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match=>match[0])
+        const ordered=sortMusicByDate(views.youtubeCards('', 'cover', null, youtubeMember))
         const positions=[]
         for(const fact of facts){
+          const html=renderToStaticMarkup(createElement(Music,{selectedId:null,onSelect:()=>{},route:{...route,search:fact.title}}))
+          const cards=[...html.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match=>match[0])
           const matches=cards.filter(card=>card.includes('data-music-source="'+fact.sourceId+'"'))
           assert.equal(matches.length,1,fact.videoId)
           assert(matches[0].includes('dateTime="'+fact.publishedAt+'"'))
           assert(matches[0].includes('>'+fact.date+'</time>'))
-          positions.push(cards.indexOf(matches[0]))
+          positions.push(ordered.findIndex(card=>card.id===fact.sourceId))
         }
         assert.deepEqual(positions,[...positions].sort((a,b)=>a-b))
       }
@@ -478,17 +481,22 @@ test('real detail rendering and original YouTube cards',async t=>{
       const spotify=toMusicCatalog(currentLibrary).find(entry=>entry.platform==='spotify')
       for(const entry of [spotify,{...spotify,id:'missing'}]){const html=renderToStaticMarkup(createElement(PlayerDock,{entry,onClose(){},onSkip(){}}));assert(!html.includes('spotify-cover'));assert(!html.includes('移动播放器'));assert(!html.includes('<img'));assert(html.includes('is-cinema'))}
     })
-    await t.test('expanded YouTube catalog keeps official sources with rounded artwork, glass playback and branded links',()=>{
+    await t.test('windowed YouTube cards keep sorted official sources, rounded artwork, glass playback and branded links',async()=>{
       const html=renderToStaticMarkup(createElement(Music,{selectedId:null,onSelect:()=>{}}))
-      const expected=currentLibrary.sources.filter(source=>source.platform==='youtube').length
-      assert.equal((html.match(/<article\b/g)??[]).length,expected)
+      const {sortMusicByDate}=await server.ssrLoadModule('/src/data/musicMetadata.ts')
+      const all=sortMusicByDate(createMusicViews(currentLibrary).youtubeCards(''))
+      const renderedIds=[...html.matchAll(/<article data-music-source="([^"]+)"/g)].map(match=>match[1])
+      const expected=renderedIds.length
+      assert(html.includes('data-windowed="true"'))
+      assert(expected > 0 && expected <= 27 && expected < all.length)
+      assert.deepEqual(renderedIds,all.slice(0,expected).map(entry=>entry.id))
       assert.equal((html.match(/class="music-art music-art-youtube"/g)??[]).length,expected)
       assert.equal((html.match(/class="music-art-frame"/g)??[]).length,expected)
       assert.equal((html.match(/class="music-cover-play music-card-play-youtube"/g)??[]).length,expected)
       assert.equal((html.match(/class="music-external music-youtube-link"/g)??[]).length,expected)
       assert.equal((html.match(/class="music-card-body music-card-body-youtube"/g)??[]).length,expected)
       assert.equal((html.match(/class="music-art-frame"><button[^>]*>[\s\S]*?<\/button><button[^>]*class="music-cover-play music-card-play-youtube"/g)??[]).length,expected)
-      for (const entry of toMusicCatalog(currentLibrary).filter(entry=>entry.platform==='youtube')) {
+      for (const entry of all.slice(0,expected)) {
         assert(html.includes('href="'+entry.externalUrl+'"'))
         assert(html.includes('aria-label="在 YouTube 打开 '+entry.title.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;')+'"'))
       }

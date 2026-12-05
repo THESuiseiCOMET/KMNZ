@@ -20,6 +20,7 @@ import youtubeLogoDark from '../assets/icons/youtube-logo-dark.svg'
 import spotifyLogoLight from '../assets/icons/spotify-logo-light.svg'
 import spotifyLogoDark from '../assets/icons/spotify-logo-dark.svg'
 import { useNavigationIndicator } from '../hooks/useNavigationIndicator'
+import { musicGridWindowThreshold, useMusicGridWindow } from '../hooks/useMusicGridWindow'
 import MusicFilterGroup from '../components/MusicFilterGroup'
 import MusicCover from '../components/MusicCover'
 import MusicReleaseDetail from '../components/MusicReleaseDetail'
@@ -60,11 +61,18 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
   const filter = (action: MusicFilterAction) => updateRoute(changeMusicFilter(currentRoute, action))
   const libraryRef = useRef<HTMLElement>(null)
   const locationRoute = siteRouteHash({ page: 'music', music: currentRoute })
+  const filtered = useMemo(() => platform === 'youtube' ? sortMusicByDate(views.youtubeCards(search, youtubeCategory, youtubeGroup, youtubeMember)) : [], [platform, search, youtubeCategory, youtubeGroup, youtubeMember])
+  const spotify = useMemo(() => platform === 'spotify' ? sortMusicByDate(views.spotifyCards(search)) : [], [platform, search])
+  const entries = platform === 'youtube' ? filtered : spotify
+  const windowed = platform === 'youtube' && entries.length > musicGridWindowThreshold
+  const { gridRef, reveal, first, end, rowsBefore, rowsAfter } = useMusicGridWindow(entries.length, windowed, locationRoute)
   useEffect(() => {
     if (!locateRequest || locationRoute !== siteRouteHash({ page: 'music', music: locateRequest.location.route })) return
     const target = locateRequest.location
     let first = 0, second = 0, timer = 0, node: HTMLElement | undefined, oldTab: string | null = null
     function locate() {
+      const index = entries.findIndex(entry => entry.id === target.cardId)
+      if (windowed && index >= 0 && !gridRef.current?.querySelector('[data-music-source="' + target.cardId + '"]')) reveal(index)
       first = requestAnimationFrame(() => { second = requestAnimationFrame(() => {
         const candidates = Array.from(libraryRef.current?.querySelectorAll<HTMLElement>('[data-music-source]') ?? [])
         node = candidates.find(item => item.dataset.musicSource === (target.sourceId ?? target.cardId)
@@ -86,7 +94,7 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
       node?.removeAttribute('data-now-located')
       if (node) { if (oldTab === null) node.removeAttribute('tabindex'); else node.setAttribute('tabindex', oldTab) }
     }
-  }, [locateRequest, locationRoute])
+  }, [locateRequest, locationRoute, entries, windowed, gridRef, reveal])
   const albumButtons = useRef(new Map<string, HTMLButtonElement>())
   const returnSourceId = useRef<string | null>(null)
   useEffect(() => {
@@ -96,8 +104,6 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
     }
   }, [releaseSourceId])
 
-  const filtered = useMemo(() => platform === 'youtube' ? sortMusicByDate(views.youtubeCards(search, youtubeCategory, youtubeGroup, youtubeMember)) : [], [platform, search, youtubeCategory, youtubeGroup, youtubeMember])
-  const spotify = useMemo(() => platform === 'spotify' ? sortMusicByDate(views.spotifyCards(search)) : [], [platform, search])
   const detail = platform === 'spotify' && releaseSourceId ? views.releaseDetail(releaseSourceId) : null
 
   function selectFromList(entry: MusicEntry) {
@@ -166,8 +172,7 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
     )
   }
 
-  const cards = useMemo(() => (platform === 'youtube' ? filtered : spotify).map(renderCard), [filtered, spotify, selectedId, currentRoute, onSelect, onRouteChange])
-  const hasResults = platform === 'youtube' ? filtered.length > 0 : spotify.length > 0
+  const cards = useMemo(() => entries.slice(first, end).map(renderCard), [entries, first, end, selectedId, currentRoute, onSelect, onRouteChange])
 
   return (
     <section ref={libraryRef} className="page-section music-library" aria-label="音乐">
@@ -217,7 +222,8 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
 
       <div className={'music-results music-browse' + (detail ? ' has-release-panel' : '')}>
         <div className="music-browse-list">
-          {hasResults ? <div className="music-grid">{cards}</div> : (
+          {entries.length > 0 ? <div ref={gridRef} className="music-grid" data-windowed={windowed || undefined}
+            style={windowed ? { '--music-rows-before': rowsBefore, '--music-rows-after': rowsAfter } as CSSProperties : undefined}>{cards}</div> : (
             <div className="music-empty" role="status">
               <p>未找到歌曲</p>
               <button type="button" onClick={() => search ? setSearch('') : updateRoute({ category: 'all', youtubeCategory: 'all', youtubeGroup: null, youtubeMember: null })}>{search ? '清除搜索' : '清除筛选'}</button>
