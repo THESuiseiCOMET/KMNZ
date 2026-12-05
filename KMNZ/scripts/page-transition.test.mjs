@@ -6,13 +6,27 @@ import ts from 'typescript'
 const source = await readFile(new URL('../src/hooks/usePageTransition.ts', import.meta.url), 'utf8')
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
 
-function harness({ supported = true, reduced = false, throws = false } = {}) {
+function harness({ supported = true, reduced = false, throws = false, groove = false } = {}) {
   const prior = ['window', 'document'].map(name => [name, Object.getOwnPropertyDescriptor(globalThis, name)])
   const transitions = [], cleanups = [], root = { dataset: {} }
   let cardPreparations = 0, cardReleases = 0
   const pages = ['home', 'music', 'members', 'history', 'about', 'future-page']
+  const motions = []
+  const layer = name => ({
+    animate(frames, options) {
+      let finish, reject
+      const finished = new Promise((resolve, fail) => { finish = resolve; reject = fail })
+      const motion = { name, frames, options, finished, finish, cancel() { this.cancelled = true; reject() } }
+      // Animations without an awaiting consumer can still be cancelled.
+      void finished.catch(() => {})
+      motions.push(motion)
+      return motion
+    },
+  })
   const document = {
     documentElement: root,
+    getElementById: () => groove ? layer('outgoing') : null,
+    querySelector: () => groove ? layer('incoming') : null,
     querySelectorAll: selector => selector.includes('music-platform-labels')
       ? ['youtube', 'spotify'].map(segmentValue => ({ dataset: { segmentValue } }))
       : selector.includes('music-category-labels') ? ['all', 'albums', 'ep'].map(segmentValue => ({ dataset: { segmentValue } }))
@@ -34,7 +48,7 @@ function harness({ supported = true, reduced = false, throws = false } = {}) {
   new Function('require', 'module', 'exports', code)(name => name === 'react' ? react : name === '../lib/musicCardTransition' ? { prepareVisibleMusicCards() { cardPreparations++; return () => cardReleases++ }, prepareVisibleMusicContent() { cardPreparations++; return () => cardReleases++ } } : { flushSync: fn => fn() }, module, module.exports)
   const run = module.exports.usePageTransition()
   return {
-    run, root, transitions, cards: () => ({ prepared: cardPreparations, released: cardReleases }),
+    run, root, transitions, motions, cards: () => ({ prepared: cardPreparations, released: cardReleases }),
     async cleanup() {
       cleanups.forEach(fn => fn?.())
       for (const transition of transitions) transition.finish()
@@ -234,7 +248,7 @@ test('page and platform navigation prepare bounded content both before and after
  }finally{await h.cleanup()}
 })
 
-test('entering MV commits immediately without retaining playlist or other page snapshots',async()=>{
+test('entering MV falls back immediately without creating page snapshots when live animation is unavailable',async()=>{
  const h=harness(),updates=[]
  try{
   for(const from of ['music','about','history'])h.run(from,'mv',()=>updates.push(from))
@@ -246,6 +260,40 @@ test('entering MV commits immediately without retaining playlist or other page s
   assert.equal(h.transitions.length,1)
   h.transitions[0].commit();assert.equal(updates.at(-1),'playlist')
  }finally{await h.cleanup()}
+})
+
+test('entering MV fades live content before committing, then reveals the stage without capturing cards', async () => {
+  const h = harness({ supported: false, groove: true }), updates = []
+  try {
+    h.run('music', 'mv', () => updates.push('mv'))
+    assert.deepEqual(updates, [])
+    assert.equal(h.motions[0].name, 'outgoing')
+    h.motions[0].finish(); await Promise.resolve()
+    assert.deepEqual(updates, ['mv'])
+    assert(h.motions[0].cancelled)
+    assert.equal(h.motions[1].name, 'incoming')
+    assert.deepEqual(h.cards(), { prepared: 0, released: 0 })
+    assert.equal(h.transitions.length, 0)
+  } finally { await h.cleanup() }
+})
+
+test('leaving during the MV fade cancels it; reduced motion switches immediately', async () => {
+  const h = harness({ groove: true }), updates = []
+  try {
+    h.run('about', 'mv', () => updates.push('mv'))
+    h.run('about', 'about', () => updates.push('about'))
+    await Promise.resolve()
+    assert(h.motions[0].cancelled)
+    assert.deepEqual(updates, ['about'])
+    assert.equal(h.motions.length, 1)
+  } finally { await h.cleanup() }
+
+  const reduced = harness({ reduced: true, groove: true })
+  try {
+    reduced.run('about', 'mv', () => updates.push('mv'))
+    assert.deepEqual(updates, ['about', 'mv'])
+    assert.equal(reduced.motions.length, 0)
+  } finally { await reduced.cleanup() }
 })
 
 test('entering MV cancels pending list captures and ignores their late commits',async()=>{

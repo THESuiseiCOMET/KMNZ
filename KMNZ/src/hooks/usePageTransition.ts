@@ -6,12 +6,14 @@ import type { MusicRoute } from '../lib/siteRoute'
 
 export function usePageTransition() {
   const active = useRef<ViewTransition | null>(null)
+  const grooveMotion = useRef<Animation | null>(null)
   const request = useRef(0)
   const cardCleanup = useRef<(() => void) | null>(null)
 
   useEffect(() => () => {
     request.current++
     active.current?.skipTransition()
+    grooveMotion.current?.cancel()
     cardCleanup.current?.()
     cardCleanup.current = null
     delete document.documentElement.dataset.pageTransition
@@ -22,6 +24,8 @@ export function usePageTransition() {
     const id = ++request.current
     active.current?.skipTransition()
     active.current = null
+    grooveMotion.current?.cancel()
+    grooveMotion.current = null
     cardCleanup.current?.()
     cardCleanup.current = null
     const root = document.documentElement
@@ -44,7 +48,32 @@ export function usePageTransition() {
           ? music.from.category !== music.to.category
           : music.from.youtubeCategory !== music.to.youtubeCategory || music.from.youtubeGroup !== music.to.youtubeGroup || music.from.youtubeMember !== music.to.youtubeMember) ? 'category' : null
       : null
-    if (to === 'mv' || !kind || !document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (from !== to && to === 'mv' && !reducedMotion) {
+      const content = document.getElementById('main-content')
+      const outgoing = content?.animate?.([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 140, easing: 'ease-out', fill: 'forwards',
+      })
+      if (!outgoing) {
+        apply()
+        return
+      }
+
+      // Fade the live page without keeping screenshots of cards or the player.
+      grooveMotion.current = outgoing
+      const enter = () => {
+        if (id !== request.current) return
+        apply()
+        outgoing.cancel()
+        grooveMotion.current = document.querySelector('.groove-standby-frame, .mv-visualizer')?.animate?.([
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'translateY(0)' },
+        ], { duration: 260, easing: 'cubic-bezier(.22,1,.36,1)' }) ?? null
+      }
+      void outgoing.finished.then(enter, enter)
+      return
+    }
+    if (to === 'mv' || !kind || !document.startViewTransition || reducedMotion) {
       apply()
       return
     }
