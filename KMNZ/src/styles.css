@@ -1135,7 +1135,8 @@ html[data-theme="dark"] .music-cover-play {
 .music-external:hover { color: var(--text); background: var(--surface-soft); }
 .music-play:focus-visible, .music-external:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 .music-empty { padding: 40px 20px; text-align: center; border: 1px dashed var(--border); border-radius: 12px; }
-.music-empty p { margin: 0 0 16px; color: var(--muted); }
+.music-empty p { margin: 0; color: var(--muted); }
+.music-empty p + button { margin-top: 16px; }
 .music-player-panel { position: fixed; bottom: 18px; right: 18px; z-index: 100; width: min(440px, calc(100vw - 36px)); border: 1px solid var(--border); border-radius: 13px; background: var(--surface); box-shadow: 0 14px 55px rgba(0,0,0,.32); max-height: calc(100dvh - 24px); overflow: auto; overscroll-behavior: contain; }
 .music-player-heading { position: sticky; top: 0; z-index: 1; background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
 .music-player-actions { position: absolute; right: 12px; top: 10px; }
@@ -1531,9 +1532,8 @@ html:is([data-page-transition],[data-music-transition])::view-transition-group(*
 .header-player-group:has(>.header-player-slot:empty):has(>.header-media-slot:empty){display:none}
 .header-player-slot:empty{display:none}
 .home-visualizer-hero{width:100%;min-height:calc(100dvh - var(--visible-header-height))}
-.music-card-meta{display:flex;align-items:baseline;gap:9px;min-width:0;flex-wrap:nowrap;margin-top:5px}
-.music-card-meta .music-card-date,.music-card-meta .music-card-track-count{margin:0;font-size:.73rem;line-height:1.4;white-space:nowrap;color:var(--muted)}
-.music-card-track-count::before{content:'·';margin-right:9px}
+.music-card-meta{display:flex;margin-top:5px}
+.music-card-meta .music-card-date{margin:0;font-size:.73rem;line-height:1.4;white-space:nowrap;color:var(--muted)}
 .music-filter-bar:empty{display:none}
 @media(min-width:700px){
  .site-header .container{justify-content:flex-start;gap:14px}
@@ -1629,9 +1629,7 @@ html:is([data-page-transition],[data-music-transition])::view-transition-group(*
   .app.has-player-controls .header-player-slot .music-player-progress { inset: auto 0 3px; height: 16px; }
   .music-player-volume-popover { left: auto; right: -32px; transform: none; }
   .app.has-player-controls[data-player-platform="spotify"] .header-player-slot .cinema-player-chrome { --player-button-gap: 2px; }
-  .music-card-meta { gap: 6px; }
-  .music-card-meta .music-card-date, .music-card-meta .music-card-track-count { font-size: .69rem; }
-  .music-card-track-count::before { margin-right: 6px; }
+  .music-card-meta .music-card-date { font-size: .69rem; }
 }
 
 /* Plain white stencil with a soft white sweep, without a metallic gradient. */

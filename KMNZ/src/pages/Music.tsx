@@ -121,8 +121,7 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
   function renderCard(item: MusicEntry, position: number) {
     const metadata = getMusicMetadata(item)
     const date = getMusicDate(item)
-    const cardDetail = item.platform === 'spotify' ? views.releaseDetail(item.id) : null
-    const isRelease = Boolean(cardDetail)
+    const isRelease = item.platform === 'spotify' && Boolean(views.releaseDetail(item.id))
 
     const selected = selectedId === item.id || isRelease && selectedId !== null
       && views.sourceRelease(selectedId)?.id === views.sourceRelease(item.id)?.id
@@ -157,7 +156,6 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
 
           <div className="music-card-meta">
             {date && <time className="music-card-date" dateTime={date.dateTime}>{date.label}</time>}
-            {cardDetail && <span className="music-card-track-count">{cardDetail.tracks.length} {cardDetail.tracks.length === 1 ? 'track' : 'tracks'}{cardDetail.release.tracklistStatus === 'partial' ? ' listed' : ''}</span>}
           </div>
           {item.platform === 'youtube' && <div className="music-source-links">
             <a href={item.externalUrl} target="_blank" rel="noopener noreferrer" className="music-external music-youtube-link" aria-label={'在 YouTube 打开 ' + item.title}>
@@ -226,7 +224,7 @@ export default function Music({ locateRequest, selectedId, onSelect, route, onRo
             style={windowed ? { '--music-rows-before': rowsBefore, '--music-rows-after': rowsAfter } as CSSProperties : undefined}>{cards}</div> : (
             <div className="music-empty" role="status">
               <p>未找到歌曲</p>
-              <button type="button" onClick={() => search ? setSearch('') : updateRoute({ category: 'all', youtubeCategory: 'all', youtubeGroup: null, youtubeMember: null })}>{search ? '清除搜索' : '清除筛选'}</button>
+              {!search && <button type="button" onClick={() => updateRoute({ category: 'all', youtubeCategory: 'all', youtubeGroup: null, youtubeMember: null })}>清除筛选</button>}
             </div>
           )}
         </div>

@@ -296,6 +296,7 @@ test('real detail rendering and original YouTube cards',async t=>{
       assert(html.includes('music-browse has-release-panel'))
       assert(html.includes('<aside class="music-release-pane" id="music-release-pane"'))
       assert.equal((html.match(/<article\b/g)??[]).length,1)
+      assert.match(html, /<div class="music-card-meta"><time[^>]*>[\d.]+<\/time><\/div>/)
       assert(html.includes('aria-label="展开 DROPS 曲目" aria-expanded="true" aria-controls="music-release-pane"'))
       assert(html.includes('aria-label="关闭专辑曲目"'))
       assert(html.includes('type="search"'));assert(!html.includes('Spotify 分类'))
